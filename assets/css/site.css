@@ -573,3 +573,4 @@ span.mapa__btn { white-space: nowrap; }
 .chip.escolhido, .chip:has(input:checked) { background: var(--ouro-escuro); border-color: var(--ouro-escuro); color: #fff; }
 .chip.escolhido .chips__selo, .chip:has(input:checked) .chips__selo { background: #fff; color: var(--ouro-escuro); }
 .chip.indisponivel, .chip:has(input:disabled) { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
+.chips--vol .chip.escolhido, .chips--vol .chip:has(input:checked) { background: var(--ouro-escuro); border-color: var(--ouro-escuro); color: #fff; }
