@@ -483,6 +483,7 @@ h2 em, h1 em { font-style: italic; color: var(--ouro-escuro); }
 .eyebrow--local { flex-wrap: wrap; row-gap: .35em; }
 .eyebrow--local span { white-space: nowrap; }
 @media (max-width: 860px) { .eyebrow--local { justify-content: center; } }
+@media (min-width: 861px) { .hero .eyebrow--local { display: flex; } .hero .eyebrow--local span:last-child { flex-basis: 100%; padding-left: calc(28px + .8em); } }
 
 /* Nome da Iara em serifa: na Poppins o I maiúsculo parece um l */
 .nome-iara { font-family: var(--serif); font-style: italic; font-weight: 600; font-size: 1.18em; line-height: 1; color: var(--ouro-escuro); }
