@@ -546,3 +546,8 @@ span.mapa__btn { white-space: nowrap; }
 .chips--vol li { font-size: .8rem; padding: .32rem .75rem; }
 .chips--vol .chips__destaque { display: inline-flex; align-items: center; gap: .45rem; background: var(--branco); border: 1px solid var(--ouro); color: var(--tinta); font-weight: 500; }
 .chips__selo { font-size: .66rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--ouro-escuro); padding: .15rem .45rem; border-radius: 999px; }
+@media (max-width: 700px) {
+  .janela__img { height: clamp(88px, 13dvh, 130px); }
+  .janela__corpo { gap: .6rem; padding-top: 1.1rem; }
+  .janela__desc { margin-top: .3rem; }
+}
