@@ -157,6 +157,105 @@
     iniciado = true;
   });
 
+  /* Antes e depois: miniatura do volume escolhido e visor em tela cheia */
+  $$('dialog.janela').forEach((d) => {
+    const amostras = $$('.amostra[data-vol]', d);
+    if (!amostras.length) return;
+    const mostrar = () => {
+      const vol = $$('input[name$="-vol"]', d).find((i) => i.checked);
+      amostras.forEach((a) => {
+        const antes = a.hidden;
+        a.hidden = !vol || vol.value !== a.dataset.vol;
+        if (antes && !a.hidden) a.scrollIntoView({ block: 'nearest', behavior: calmo.matches ? 'auto' : 'smooth' });
+      });
+    };
+    d.addEventListener('change', mostrar);
+    mostrar();
+  });
+
+  const visor = document.getElementById('visor');
+  if (visor && typeof visor.showModal === 'function') {
+    const palco = $('[data-palco]', visor);
+    const titulo = $('#visor-t', visor);
+    const dica = $('[data-dica]', visor);
+    let animacao = 0;
+    const parar = () => { if (animacao) cancelAnimationFrame(animacao); animacao = 0; };
+    const imagem = (orig, classe) => {
+      const img = document.createElement('img');
+      img.src = orig.dataset.grande;
+      img.alt = orig.alt;
+      img.width = 960; img.height = 720;
+      img.decoding = 'async';
+      img.draggable = false;
+      img.className = classe;
+      return img;
+    };
+    const comparador = (fotos) => {
+      const comp = document.createElement('div');
+      comp.className = 'compara';
+      const depois = imagem(fotos[1], 'compara__img');
+      const antes = imagem(fotos[0], 'compara__img compara__antes');
+      const linha = document.createElement('span');
+      linha.className = 'compara__linha';
+      linha.innerHTML = '<span class="compara__puxador" aria-hidden="true">‹ ›</span>';
+      const rotA = document.createElement('span'); rotA.className = 'compara__rot compara__rot--a'; rotA.textContent = 'Antes';
+      const rotD = document.createElement('span'); rotD.className = 'compara__rot compara__rot--d'; rotD.textContent = 'Depois';
+      const range = document.createElement('input');
+      range.type = 'range'; range.min = '0'; range.max = '100'; range.value = '50';
+      range.className = 'compara__range';
+      range.setAttribute('aria-label', 'Quanto do antes aparece na foto');
+      comp.append(depois, antes, linha, rotA, rotD, range);
+      const definir = (p) => {
+        p = Math.max(0, Math.min(100, p));
+        comp.style.setProperty('--pos', p + '%');
+        range.value = String(Math.round(p));
+      };
+      let arrastando = false;
+      const mover = (e) => {
+        const r = comp.getBoundingClientRect();
+        definir(((e.clientX - r.left) / r.width) * 100);
+      };
+      comp.addEventListener('pointerdown', (e) => {
+        parar(); arrastando = true;
+        try { comp.setPointerCapture(e.pointerId); } catch (_) {}
+        mover(e);
+      });
+      comp.addEventListener('pointermove', (e) => { if (arrastando) mover(e); });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => comp.addEventListener(t, () => { arrastando = false; }));
+      range.addEventListener('input', () => { parar(); definir(Number(range.value)); });
+      definir(50);
+      /* Um leve vai e volta mostra que dá para arrastar */
+      if (!calmo.matches) {
+        let inicio = 0;
+        const quadro = (t) => {
+          if (!inicio) inicio = t;
+          const k = Math.min(1, (t - inicio - 450) / 1300);
+          if (k > 0) definir(50 + 20 * Math.sin(k * Math.PI * 2) * (1 - k * .35));
+          if (k < 1) animacao = requestAnimationFrame(quadro); else { definir(50); animacao = 0; }
+        };
+        animacao = requestAnimationFrame(quadro);
+      }
+      return comp;
+    };
+    const abrir = (amostra) => {
+      parar();
+      const fotos = $$('img[data-grande]', amostra);
+      palco.replaceChildren();
+      const compara = amostra.dataset.modo === 'compara' && fotos.length === 2;
+      palco.classList.toggle('visor__palco--grade', !compara && fotos.length > 1);
+      if (compara) palco.append(comparador(fotos));
+      else fotos.forEach((f) => palco.append(imagem(f, 'visor__foto')));
+      titulo.textContent = amostra.dataset.titulo || '';
+      dica.hidden = !compara;
+      visor.showModal();
+    };
+    $$('.amostra__btn').forEach((b) => b.addEventListener('click', () => abrir(b.closest('.amostra'))));
+    const fechar = () => { parar(); visor.close(); };
+    $('.visor__fechar', visor).addEventListener('click', fechar);
+    visor.addEventListener('click', (e) => { if (e.target === visor) fechar(); });
+    visor.addEventListener('close', () => { parar(); palco.replaceChildren(); });
+  }
+
   /* Carrossel de avaliações */
   $$('[data-carrossel]').forEach((c) => {
     const trilho = $('.carrossel__trilho', c);
