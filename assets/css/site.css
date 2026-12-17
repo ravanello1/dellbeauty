@@ -161,7 +161,8 @@ h2 em, h1 em { font-style: italic; color: var(--ouro-escuro); }
 @keyframes flutua { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(3vw, 4vh, 0) scale(1.12); } }
 
 .hero__inner { position: relative; display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-.hero__titulo { font-size: clamp(2.9rem, 7.4vw, 6.2rem); line-height: .98; margin: 1.1rem 0 1.4rem; }
+.hero__h1 { font: inherit; letter-spacing: normal; line-height: normal; }
+.hero__titulo { display: block; font-family: var(--serif); font-weight: 500; letter-spacing: -.01em; font-size: clamp(2.9rem, 7.4vw, 6.2rem); line-height: .98; margin: 1.1rem 0 1.4rem; }
 .hero__titulo .linha { display: block; }
 .hero__titulo em { background: linear-gradient(100deg, #9C7633, #C9A45F 40%, #E2C482 55%, #9C7633 80%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: reflexo 7s ease-in-out infinite; padding-right: .06em; }
 @keyframes reflexo { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }

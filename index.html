@@ -3,19 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Dell Beauty Studio · Extensão de cílios e sobrancelhas em Curitiba</title>
-  <meta name="description" content="Extensão de cílios, brow lamination e lash lifting com a Iara, no Campo Comprido, em Curitiba. Nota 4,8 no Google. Agende pelo WhatsApp.">
+  <title>Extensão de Cílios e Sobrancelha em Curitiba | Dell Beauty</title>
+  <meta name="description" content="Extensão de cílios, lash lifting, brow lamination e design de sobrancelha no Campo Comprido, em Curitiba. Valores no site e nota 4,8 no Google. Agende pelo WhatsApp.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#FBF8F4">
   <link rel="canonical" href="https://dellbeautystudio.vercel.app/">
 
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Dell Beauty Studio">
   <meta property="og:locale" content="pt_BR">
-  <meta property="og:title" content="Dell Beauty Studio · Cílios e sobrancelhas em Curitiba">
-  <meta property="og:description" content="Extensão de cílios, brow lamination e lash lifting com a Iara. Agende pelo WhatsApp.">
+  <meta property="og:title" content="Dell Beauty Studio · Extensão de cílios e sobrancelhas em Curitiba">
+  <meta property="og:description" content="Extensão de cílios, lash lifting, brow lamination e design de sobrancelha no Campo Comprido, em Curitiba. Agende pelo WhatsApp.">
   <meta property="og:url" content="https://dellbeautystudio.vercel.app/">
   <meta property="og:image" content="https://dellbeautystudio.vercel.app/assets/img/og-dellbeauty.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dell Beauty Studio, extensão de cílios e sobrancelhas em Curitiba">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
@@ -35,25 +38,44 @@
   {
     "@context": "https://schema.org",
     "@type": "BeautySalon",
+    "@id": "https://dellbeautystudio.vercel.app/#studio",
     "name": "Dell Beauty Studio",
-    "description": "Extensão de cílios, brow lamination e lash lifting em Curitiba.",
+    "description": "Extensão de cílios, lash lifting, brow lamination e design de sobrancelha no Campo Comprido, em Curitiba.",
     "url": "https://dellbeautystudio.vercel.app/",
     "image": "https://dellbeautystudio.vercel.app/assets/img/og-dellbeauty.jpg",
+    "logo": "https://dellbeautystudio.vercel.app/assets/img/icon-512.png",
     "telephone": "+55 41 98481-5419",
     "email": "dellbeautystudio@gmail.com",
+    "priceRange": "R$ 45 a R$ 230",
+    "currenciesAccepted": "BRL",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Rua Maria Kuchinar Kloss, 252A",
       "addressLocality": "Curitiba",
       "addressRegion": "PR",
-      "postalCode": "81200-420",
       "addressCountry": "BR"
     },
-    "geo": { "@type": "GeoCoordinates", "latitude": -25.4356907, "longitude": -49.3444363 },
+    "areaServed": { "@type": "City", "name": "Curitiba" },
+    "hasMap": "https://maps.google.com/?cid=10954698361411157282",
     "sameAs": [
       "https://www.instagram.com/iaradell.beauty/",
       "https://www.facebook.com/profile.php?id=61577948300533"
-    ]
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Procedimentos",
+      "itemListElement": [
+        { "@type": "Offer", "name": "Extensão de cílios tradicional", "price": "180.00", "priceCurrency": "BRL", "itemOffered": { "@type": "Service", "name": "Extensão de cílios tradicional" } },
+        { "@type": "Offer", "name": "Extensão de cílios capping", "price": "230.00", "priceCurrency": "BRL", "itemOffered": { "@type": "Service", "name": "Extensão de cílios capping" } },
+        { "@type": "Offer", "name": "Extensão de cílios express", "price": "135.00", "priceCurrency": "BRL", "itemOffered": { "@type": "Service", "name": "Extensão de cílios express" } },
+        { "@type": "Offer", "name": "Manutenção de extensão de cílios com 15 dias", "price": "115.00", "priceCurrency": "BRL", "itemOffered": { "@type": "Service", "name": "Manutenção de extensão de cílios" } },
+        { "@type": "Offer", "name": "Manutenção de extensão de cílios com até 25 dias", "price": "130.00", "priceCurrency": "BRL", "itemOffered": { "@type": "Service", "name": "Manutenção de extensão de cílios" } },
+        { "@type": "Offer", "name": "Brow lamination", "price": "150.00", "priceCurrency": "BRL", "itemOffered": { "@type": "Service", "name": "Brow lamination" } },
+        { "@type": "Offer", "name": "Lash lifting", "price": "150.00", "priceCurrency": "BRL", "itemOffered": { "@type": "Service", "name": "Lash lifting" } },
+        { "@type": "Offer", "name": "Design de sobrancelha", "price": "45.00", "priceCurrency": "BRL", "itemOffered": { "@type": "Service", "name": "Design de sobrancelha" } },
+        { "@type": "Offer", "name": "Design de sobrancelha com henna", "price": "60.00", "priceCurrency": "BRL", "itemOffered": { "@type": "Service", "name": "Design de sobrancelha com henna" } }
+      ]
+    }
   }
   </script>
 </head>
@@ -91,10 +113,12 @@
       </div>
       <div class="hero__inner wrap">
         <div class="hero__texto">
-          <p class="eyebrow eyebrow--local entra entra--1"><span>Cílios &amp; sobrancelhas ·</span> <span>Campo Comprido · Curitiba</span></p>
-          <h1 id="hero-titulo" class="hero__titulo entra entra--2">
-            <span class="linha">Realce o seu olhar</span>
-            <span class="linha"><em>com delicadeza</em></span>
+          <h1 id="hero-titulo" class="hero__h1">
+            <span class="eyebrow eyebrow--local entra entra--1"><span>Extensão de cílios</span> <span>&amp; sobrancelhas ·</span> <span>Campo Comprido · Curitiba</span></span>
+            <span class="hero__titulo entra entra--2">
+              <span class="linha">Realce o seu olhar</span>
+              <span class="linha"><em>com delicadeza</em></span>
+            </span>
           </h1>
           <p class="hero__lead entra entra--3">Me chamo <span class="nome-iara">Iara</span> e sou responsável pela sua autoestima, realçando seu olhar com estilo e delicadeza.</p>
           <div class="hero__acoes entra entra--4">
@@ -145,7 +169,7 @@
         <header class="secao__topo">
           <p class="eyebrow" data-anima>Procedimentos</p>
           <h2 id="proc-titulo" data-anima>Escolha o seu <em>procedimento</em></h2>
-          <p class="secao__sub" data-anima>Toque em um procedimento para ver os detalhes e já chamar no WhatsApp.</p>
+          <p class="secao__sub" data-anima>Extensão de cílios, lash lifting, brow lamination e design de sobrancelha no Campo Comprido, em Curitiba. Toque em um procedimento para ver os detalhes e os valores.</p>
         </header>
 
         <ul class="cards">
@@ -436,7 +460,7 @@
         </div>
 
         <a class="mapa" href="https://www.google.com/maps/dir/?api=1&amp;destination=R.%20Maria%20Kuchinar%20Kloss%2C%20252A%20-%20Campo%20Comprido%2C%20Curitiba%20-%20PR" target="_blank" rel="noopener" aria-label="Ver a rota até o Dell Beauty Studio no Google Maps" data-anima>
-          <img src="/assets/img/mapa-444.webp" width="444" height="553" loading="lazy" alt="">
+          <img src="/assets/img/mapa-444.webp" width="444" height="553" loading="lazy" alt="Mapa com a localização do Dell Beauty Studio no Campo Comprido, Curitiba">
           <span class="mapa__btn">Ver rota no Google Maps</span>
         </a>
       </div>
@@ -458,7 +482,7 @@
         <li><a href="https://www.facebook.com/profile.php?id=61577948300533" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-face"/></svg></a></li>
         <li><a href="https://wa.me/5541984815419?text=Ol%C3%A1,%20vim%20do%20site%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio" data-wa aria-label="WhatsApp"><svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg></a></li>
       </ul>
-      <p class="rodape__copy">Dell Beauty Studio © <span data-ano>2026</span> · Todos os direitos reservados</p>
+      <p class="rodape__copy">Dell Beauty Studio © <span data-ano>2026</span> · Extensão de cílios e sobrancelhas no Campo Comprido, Curitiba</p>
     </div>
   </footer>
 
