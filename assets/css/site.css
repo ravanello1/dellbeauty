@@ -627,3 +627,19 @@ span.mapa__btn { white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .amostra, .visor[open] .visor__caixa { animation: none; } }
 .visor { max-height: calc(100dvh - 16px); overflow-y: auto; overscroll-behavior: contain; }
 @media (max-width: 699px) { .visor__palco--grade .visor__foto { aspect-ratio: auto; height: calc((100dvh - 130px) / 2); max-height: 340px; object-position: center 45%; } }
+
+/* Aviso de que o volume não muda o preço, na mesma linha do rótulo */
+.janela__obs { font-weight: 400; font-size: .8rem; color: var(--suave); }
+
+/* Botão de agendar da janela: no celular segue como antes; no computador fica numa faixa própria, sem cobrir as opções */
+.janela__acao { display: contents; }
+@media (min-width: 701px) {
+  .janela__corpo { gap: .8rem; padding-top: 2.2rem; padding-bottom: 0; }
+  .janela__corpo h3 { font-size: clamp(2rem, 3.4vw, 2.5rem); }
+  .janela__acao {
+    display: block; position: sticky; bottom: 0; z-index: 2; flex: none;
+    margin: 0 calc(-1 * clamp(1.8rem, 4vw, 3rem)); padding: 1.2rem clamp(1.8rem, 4vw, 3rem) 1.4rem;
+    background: linear-gradient(to bottom, rgba(251, 248, 244, 0), var(--marfim) 1.1rem);
+  }
+  .janela__corpo .janela__acao .btn { position: static; display: flex; width: 100%; margin-top: 0; }
+}
