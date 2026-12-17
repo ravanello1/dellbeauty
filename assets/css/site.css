@@ -475,4 +475,5 @@ h2 em, h1 em { font-style: italic; color: var(--ouro-escuro); }
 }
 
 /* Carrosséis no toque: só rolam na horizontal, e o arrasto vertical volta para a página */
-.cards, .carrossel__trilho { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+.carrossel__trilho { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
+@media (max-width: 760px) { .cards { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; } }
