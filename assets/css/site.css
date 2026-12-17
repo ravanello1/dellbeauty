@@ -521,7 +521,6 @@ span.mapa__btn { white-space: nowrap; }
 .tipos--compacto > div { padding: .6rem .9rem .65rem; }
 .tipos--compacto dt { font-size: 1.1rem; }
 .tipos--compacto dd { margin-top: .15rem; font-size: .82rem; line-height: 1.4; }
-.tipos__menor { background: var(--blush) !important; }
 .janela__mais { border-top: 1px solid var(--linha); border-bottom: 1px solid var(--linha); }
 .janela__mais summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .75rem 0; font-size: .88rem; font-weight: 500; color: var(--tinta); }
 .janela__mais summary::-webkit-details-marker { display: none; }
@@ -562,7 +561,7 @@ span.mapa__btn { white-space: nowrap; }
 .tipo { position: relative; display: block; cursor: pointer; padding: .6rem .9rem .65rem; border-radius: 14px; background: var(--branco); border: 1px solid var(--linha); border-left: 3px solid var(--ouro); transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; -webkit-tap-highlight-color: transparent; }
 .tipo__nome { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; font-family: var(--serif); font-size: 1.1rem; font-weight: 600; line-height: 1.2; color: var(--tinta); }
 .tipo__info { display: block; margin-top: .15rem; font-size: .82rem; line-height: 1.4; color: var(--suave); }
-.tipo:hover { border-color: var(--ouro); }
+@media (hover: hover) { .tipo:hover { border-color: var(--ouro); } }
 .tipo:active { transform: scale(.99); }
 .tipo.escolhido, .tipo:has(input:checked) { border-color: var(--ouro); box-shadow: 0 0 0 1px var(--ouro), 0 6px 18px rgba(138,103,43,.14); }
 .tipo.escolhido .tipo__nome::after, .tipo:has(input:checked) .tipo__nome::after { content: "✓"; position: absolute; top: -.5rem; right: -.4rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--ouro-escuro); color: #fff; font-family: var(--sans); font-size: .75rem; display: grid; place-items: center; }
@@ -574,3 +573,10 @@ span.mapa__btn { white-space: nowrap; }
 .chip.escolhido .chips__selo, .chip:has(input:checked) .chips__selo { background: #fff; color: var(--ouro-escuro); }
 .chip.indisponivel, .chip:has(input:disabled) { opacity: .45; cursor: not-allowed; text-decoration: line-through; }
 .chips--vol .chip.escolhido, .chips--vol .chip:has(input:checked) { background: var(--ouro-escuro); border-color: var(--ouro-escuro); color: #fff; }
+
+/* Manutenção como opção, nada parece marcado antes do toque */
+.escolha[hidden] { display: none; }
+.origens { display: grid; gap: .45rem; }
+.tipo.escolhido, .tipo:has(input:checked) { background: #FCF6EC; }
+.tipo__selo { display: inline-block; vertical-align: middle; margin-left: .35rem; padding: .1rem .45rem; border-radius: 999px; border: 1px solid rgba(138,103,43,.45); font-family: var(--sans); font-size: .62rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--ouro-escuro); }
+.janela__mais { margin-top: -.2rem; }

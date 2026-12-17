@@ -128,6 +128,13 @@
     const opcoes = $$('input[type="radio"][data-parte]', d);
     const atualizar = () => {
       const tipo = opcoes.find((i) => i.name.endsWith('-tipo') && i.checked);
+      const valor = tipo ? tipo.value : '';
+      /* Grupos que só aparecem com um tipo (data-so) ou somem com ele (data-nao) */
+      $$('[data-so], [data-nao]', d).forEach((g) => {
+        const mostra = g.dataset.so ? g.dataset.so === valor : g.dataset.nao !== valor;
+        g.hidden = !mostra;
+        if (!mostra) $$('input', g).forEach((i) => { i.checked = false; });
+      });
       opcoes.forEach((i) => {
         if (!i.dataset.tipos) return;
         const pode = !tipo || i.dataset.tipos.split(' ').includes(tipo.value);
@@ -137,7 +144,8 @@
       });
       const escolhidas = opcoes.filter((i) => i.checked);
       opcoes.forEach((i) => i.closest('label').classList.toggle('escolhido', i.checked));
-      const msg = base + escolhidas.map((i) => i.dataset.parte).join('') + '.';
+      const inicio = (tipo && tipo.dataset.base) || base;
+      const msg = inicio + escolhidas.map((i) => i.dataset.parte).join('') + '.';
       btn.href = 'https://wa.me/5541984815419?text=' + encodeURIComponent(msg);
       if (txt) txt.textContent = escolhidas.length ? 'Agendar ' + escolhidas.map((i) => i.dataset.rotulo).join(' · ') : rotuloPadrao;
     };

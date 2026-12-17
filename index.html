@@ -27,12 +27,12 @@
   <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/img/iara-800.webp" imagesrcset="/assets/img/iara-480.webp 480w, /assets/img/iara-800.webp 800w, /assets/img/iara-1000.webp 1000w" imagesizes="(max-width: 860px) 260px, 460px" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261217i">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261217j">
 
   <!-- Google tag (gtag.js): medição do anúncio do Google Ads (clique de saída para o WhatsApp) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18009082379"></script>
   <script src="/assets/js/gtag-init.js"></script>
-  <script src="/assets/js/site.js?v=20261217i" defer></script>
+  <script src="/assets/js/site.js?v=20261217j" defer></script>
 
   <script type="application/ld+json">
   {
@@ -234,6 +234,17 @@
           <p class="eyebrow">Procedimento 01</p>
           <h3 id="d-cilios-t">Extensão de Cílios</h3>
           <p class="janela__apartir">A partir de <strong>R$ 135,00</strong> <span>· sessão de 1h30 a 2h30</span></p>
+          <details class="janela__mais">
+            <summary>Diferença entre os tipos, volumes e manutenção</summary>
+            <div class="janela__mais-corpo">
+              <p><strong>Tradicional:</strong> manutenção a cada 15 a 25 dias, R$ 115,00 com 15 dias ou R$ 130,00 com até 25 dias, feita com no mínimo 50% dos fios.</p>
+              <p>A Iara também faz a manutenção de extensões aplicadas em outro estúdio. <strong>O valor dessa manutenção é definido após avaliação presencial no studio</strong>, porque depende de quanto tempo faz desde a última aplicação.</p>
+              <p><strong>Capping:</strong> duas extensões em cada fio natural, uma por cima e outra por baixo: mais retenção e um acabamento mais densinho, sem perder a leveza.</p>
+              <p><strong>Express:</strong> para quem tem a agenda corrida. Fio a fio, com preenchimento de 50% a 60%, feito em menos tempo.</p>
+              <p><strong>Volumes:</strong> o Fox/Sirena é feito no Tradicional e no Capping. Os outros volumes estão nos três tipos.</p>
+              <p><strong>Duração:</strong> o tempo da sessão varia conforme os seus cílios naturais e o volume escolhido.</p>
+            </div>
+          </details>
           <fieldset class="escolha">
             <legend class="janela__rotulo">Escolha o tipo</legend>
             <div class="tipos tipos--compacto">
@@ -247,34 +258,43 @@
                 <span class="tipo__nome">Capping <span class="tipos__preco">R$ 230,00</span></span>
                 <span class="tipo__info">Dura 30 dias ou mais, sem manutenção</span>
               </label>
-              <label class="tipo tipos__menor">
+              <label class="tipo">
                 <input class="sr" type="radio" name="cil-tipo" value="express" data-parte=" Express (R$ 135,00)" data-rotulo="Express">
-                <span class="tipo__nome">Express <span class="tipos__preco">R$ 135,00</span></span>
+                <span class="tipo__nome"><span>Express <span class="tipo__selo">Mais em conta</span></span> <span class="tipos__preco">R$ 135,00</span></span>
                 <span class="tipo__info">Dura de 15 a 20 dias, sem manutenção</span>
+              </label>
+              <label class="tipo tipo--manut">
+                <input class="sr" type="radio" name="cil-tipo" value="manutencao" data-parte="" data-rotulo="manutenção" data-base="Oi, Iara! Vim pelo site e quero agendar uma manutenção de extensão de cílios">
+                <span class="tipo__nome">Manutenção</span>
+                <span class="tipo__info">Feita aqui: R$ 115,00 a R$ 130,00. Feita em outro estúdio: valor na avaliação</span>
               </label>
             </div>
           </fieldset>
-          <fieldset class="escolha">
+          <fieldset class="escolha" data-so="manutencao" hidden>
+            <legend class="janela__rotulo">Onde a extensão foi feita?</legend>
+            <div class="origens">
+              <label class="tipo">
+                <input class="sr" type="radio" name="cil-origem" value="aqui" data-parte=" feita aqui no studio (R$ 115,00 até 15 dias ou R$ 130,00 até 25 dias)" data-rotulo="feita aqui">
+                <span class="tipo__nome">Aqui no studio <span class="tipos__preco">R$ 115,00 a R$ 130,00</span></span>
+                <span class="tipo__info">R$ 115,00 com até 15 dias ou R$ 130,00 com até 25 dias, com no mínimo 50% dos fios</span>
+              </label>
+              <label class="tipo">
+                <input class="sr" type="radio" name="cil-origem" value="outro" data-parte=" feita em outro estúdio (valor definido na avaliação presencial)" data-rotulo="outro estúdio">
+                <span class="tipo__nome">Em outro estúdio</span>
+                <span class="tipo__info">Valor definido na avaliação presencial, conforme o tempo desde a última aplicação</span>
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="escolha" data-nao="manutencao">
             <legend class="janela__rotulo">Escolha o volume</legend>
             <div class="chips chips--vol">
-              <label class="chip chips__destaque"><input class="sr" type="radio" name="cil-vol" value="Brasileiro" data-parte=", volume Brasileiro" data-rotulo="Brasileiro">Brasileiro <span class="chips__selo">Mais procurado</span></label>
+              <label class="chip"><input class="sr" type="radio" name="cil-vol" value="Brasileiro" data-parte=", volume Brasileiro" data-rotulo="Brasileiro">Brasileiro <span class="chips__selo">Mais procurado</span></label>
               <label class="chip"><input class="sr" type="radio" name="cil-vol" value="Egípcio 4D ou 5D" data-parte=", volume Egípcio 4D ou 5D" data-rotulo="Egípcio 4D ou 5D">Egípcio 4D ou 5D</label>
               <label class="chip"><input class="sr" type="radio" name="cil-vol" value="Fox/Sirena" data-parte=", volume Fox/Sirena" data-rotulo="Fox/Sirena" data-tipos="tradicional capping">Fox/Sirena</label>
               <label class="chip"><input class="sr" type="radio" name="cil-vol" value="Glamour" data-parte=", volume Glamour" data-rotulo="Glamour">Glamour</label>
             </div>
           </fieldset>
           <p class="janela__desc">Além de praticidade para o dia a dia, as extensões de cílios oferecem um jeito diferente de destacar seus olhos e aumentar sua autoestima.</p>
-          <details class="janela__mais">
-            <summary>Manutenção, volumes e detalhes de cada tipo</summary>
-            <div class="janela__mais-corpo">
-              <p><strong>Tradicional:</strong> manutenção a cada 15 a 25 dias, R$ 115,00 com 15 dias ou R$ 130,00 com até 25 dias, feita com no mínimo 50% dos fios.</p>
-              <p>A Iara também faz a manutenção de extensões aplicadas em outro estúdio. <strong>O valor dessa manutenção é definido após avaliação presencial no studio</strong>, porque depende de quanto tempo faz desde a última aplicação.</p>
-              <p><strong>Capping:</strong> duas extensões em cada fio natural, uma por cima e outra por baixo: mais retenção e um acabamento mais densinho, sem perder a leveza.</p>
-              <p><strong>Express:</strong> para quem tem a agenda corrida. Fio a fio, com preenchimento de 50% a 60%, feito em menos tempo.</p>
-              <p><strong>Volumes:</strong> o Fox/Sirena é feito no Tradicional e no Capping. Os outros volumes estão nos três tipos.</p>
-              <p><strong>Duração:</strong> o tempo da sessão varia conforme os seus cílios naturais e o volume escolhido.</p>
-            </div>
-          </details>
           <p class="janela__nota">Depois da aplicação, a Iara envia pelo WhatsApp as orientações de cuidados.</p>
           <a class="btn btn--ouro" href="https://wa.me/5541984815419?text=Oi%2C%20Iara%21%20Vim%20pelo%20site%20e%20quero%20agendar%20a%20extens%C3%A3o%20de%20c%C3%ADlios." data-wa data-wa-base="Oi, Iara! Vim pelo site e quero agendar a extensão de cílios" data-wa-rotulo="Agendar extensão de cílios">
             <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg><span class="btn__txt">Agendar extensão de cílios</span>
