@@ -497,8 +497,11 @@ span.mapa__btn { white-space: nowrap; }
 @media (min-width: 1101px) { .cards { grid-template-columns: repeat(4, 1fr); } }
 .card__nome { overflow-wrap: anywhere; }
 @media (max-width: 1100px) and (min-width: 761px) { .cards { grid-template-columns: repeat(2, 1fr); } }
-/* Tipos de extensão: nome em cima, detalhe embaixo (lê bem no celular) */
-.tipos { display: grid; gap: .55rem; }
-.tipos div { padding: .75rem 1rem; border-radius: 14px; background: var(--branco); border: 1px solid var(--linha); border-left: 3px solid var(--ouro); }
-.tipos dt { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; line-height: 1.2; color: var(--tinta); }
-.tipos dd { margin: .15rem 0 0; font-size: .88rem; color: var(--suave); }
+/* Tipos de extensão com preço: nome e preço em cima, detalhe embaixo */
+.tipos { display: grid; gap: .6rem; }
+.tipos > div { padding: .85rem 1rem .9rem; border-radius: 14px; background: var(--branco); border: 1px solid var(--linha); border-left: 3px solid var(--ouro); }
+.tipos dt { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; font-family: var(--serif); font-size: 1.2rem; font-weight: 600; line-height: 1.2; color: var(--tinta); }
+.tipos__preco { font-family: var(--sans); font-size: .95rem; font-weight: 600; color: var(--ouro-escuro); white-space: nowrap; }
+.tipos dd { margin: .3rem 0 0; font-size: .86rem; line-height: 1.5; color: var(--suave); }
+.tipos dd.tipos__vol { font-size: .78rem; color: #6E3F3B; }
+.card__preco { font-size: .84rem; font-weight: 500; color: var(--ouro-escuro); margin-top: .1rem; }
