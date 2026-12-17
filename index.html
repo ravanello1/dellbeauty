@@ -1,217 +1,417 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
-  <link rel="shortcut icon" href="img/logo-nav-2.png" type="image/x-icon">
-  <title>Dell Beauty Studio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dell Beauty Studio · Extensão de cílios e sobrancelhas em Curitiba</title>
+  <meta name="description" content="Extensão de cílios, brow lamination e lash lifting com a Iara, no Campo Comprido, em Curitiba. Nota 4,8 no Google. Agende pelo WhatsApp.">
+  <meta name="theme-color" content="#FBF8F4">
+  <link rel="canonical" href="https://dellbeautystudio.vercel.app/">
 
-  <!-- Google tag (gtag.js) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Dell Beauty Studio · Cílios e sobrancelhas em Curitiba">
+  <meta property="og:description" content="Extensão de cílios, brow lamination e lash lifting com a Iara. Agende pelo WhatsApp.">
+  <meta property="og:url" content="https://dellbeautystudio.vercel.app/">
+  <meta property="og:image" content="https://dellbeautystudio.vercel.app/assets/img/og-dellbeauty.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="/assets/img/icon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/icon-180.png">
+
+  <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/poppins-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="/assets/img/iara-800.webp" imagesrcset="/assets/img/iara-480.webp 480w, /assets/img/iara-800.webp 800w, /assets/img/iara-1000.webp 1000w" imagesizes="(max-width: 860px) 86vw, 460px" fetchpriority="high">
+  <link rel="stylesheet" href="/assets/css/site.css">
+
+  <!-- Google tag (gtag.js): medição do anúncio do Google Ads (clique de saída para o WhatsApp) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18009082379"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'AW-18009082379');
-  </script>
+  <script src="/assets/js/gtag-init.js"></script>
+  <script src="/assets/js/site.js" defer></script>
 
-  <!-- Event snippet for Clique de saída conversion page -->
-  <script>
-    function gtag_report_conversion(url) {
-      // Abre o WhatsApp mesmo se o Google não responder (bloqueador de anúncios, rede lenta).
-      var redirecionou = false;
-      var callback = function () {
-        if (redirecionou) return;
-        redirecionou = true;
-        if (typeof(url) != 'undefined') {
-          window.location = url;
-        }
-      };
-      gtag('event', 'conversion', {
-        'send_to': 'AW-18009082379/kNXOCIWU6L8cEIuUs4tD',
-        'event_callback': callback,
-        'event_timeout': 1000
-      });
-      setTimeout(callback, 1200);
-      return false;
-    }
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BeautySalon",
+    "name": "Dell Beauty Studio",
+    "description": "Extensão de cílios, brow lamination e lash lifting em Curitiba.",
+    "url": "https://dellbeautystudio.vercel.app/",
+    "image": "https://dellbeautystudio.vercel.app/assets/img/og-dellbeauty.jpg",
+    "telephone": "+55 41 98481-5419",
+    "email": "dellbeautystudio@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rua Maria Kuchinar Kloss, 252A",
+      "addressLocality": "Curitiba",
+      "addressRegion": "PR",
+      "postalCode": "81200-420",
+      "addressCountry": "BR"
+    },
+    "geo": { "@type": "GeoCoordinates", "latitude": -25.4356907, "longitude": -49.3444363 },
+    "sameAs": [
+      "https://www.instagram.com/iaradell.beauty/",
+      "https://www.facebook.com/profile.php?id=61577948300533"
+    ]
+  }
   </script>
 </head>
 
 <body>
-  <header class="header-bg">
-    <div class="header container">
-      <a href="./"><img src="img/logo-nav-2.png" alt="Logo da empresa Dell Beauty Studio, composto por apenas um D e um B em dourado"></a>
-      <nav class="menu">
+  <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo" data-topo>
+    <div class="topo__inner wrap">
+      <a class="marca" href="#inicio" aria-label="Dell Beauty Studio, início">
+        <img src="/assets/img/monograma-96.webp" alt="" width="45" height="48">
+        <span class="marca__nome">Dell Beauty <small>Studio</small></span>
+      </a>
+      <nav class="menu" id="menu" aria-label="Principal">
         <ul>
           <li><a href="#procedimentos">Procedimentos</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+          <li><a href="#como-agendar">Como agendar</a></li>
           <li><a href="#contato">Contato</a></li>
-          <li><a href="#sobre">Sobre</a></li>
         </ul>
+        <a class="btn btn--ouro btn--menu" href="https://wa.me/5541984815419?text=Ol%C3%A1,%20vim%20do%20site%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio" data-wa>Agendar</a>
       </nav>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" data-menu-btn>
+        <span class="sr">Abrir menu</span><span class="menu-btn__linhas" aria-hidden="true"></span>
+      </button>
     </div>
   </header>
-  <main class="introducao-bg">
-    <div class="intro container" id="sobre">
-      <div class="intro-conteudo">
-        <h1 class="c10 intro-title">Dell Beauty</h1>
-        <p>Me chamo Iara e sou responsável pela sua autoestima, realçando seu olhar com estilo e delicadeza.</p>
-        <button onclick="gtag_report_conversion('https://wa.me/5541984815419?text=Ol%C3%A1,%20vim%20do%20site%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio')" class="contato1">Agendar pelo WhatsApp</button>
-      </div>
-      <picture>
-        <source media="(max-width: 800px)" srcset="./img/iara2.png">
-        <img src="img/iara2.png" alt="Foto da profissional Iara mostrando os próprios cílios">
-      </picture>
-    </div>
-  </main>
 
-  <div class="procedimentos-bg">
-    <section class="procedimentos" id="procedimentos">
-      <h1 class="container">Escolha o seu procedimento</h1>
-      <div class="slide-wrapper">
-        <ul id="procedimentos-lista">
-          <li class="procedimento-item">
-            <img src="slide/cilios.jpeg" class="procedimento-img" alt="">
-            <div class="procedimento-info">
-              <h3 class="font-1-xl">Extensões de Cílios</h3><span class="font-2-m c8">Clique para saber mais ⇽</span>
-            </div>
-            <div class="procedimento-detalhes">
-              <p>Além de praticidade para o dia a dia, as extensões de cílios oferecem um jeito diferente de destacar seus olhos e aumentar sua autoestima.</p>
-              <ul>
-                <p>Efeitos:</p>
-                <li>Efeito Fox</li>
-                <li>Efeito Sirena</li>
-                <li>Brasileiro Padrão e Marrom</li>
-                <li>Efeito Glamour</li>
-                <li>Efeito Bomb 8D</li>
-              </ul>
-            </div>
-          </li>
-          <li class="procedimento-item">
-            <img src="slide/brow.jpeg" class="procedimento-img" alt="">
-            <div class="procedimento-info">
-              <h3 class="font-1-xl">Brow Lamination</h3><span class="font-2-m c8">Clique para saber mais ⇽</span>
-            </div>
-            <div class="procedimento-detalhes">
-              <p>A Brow Lamination Terapêutica leva o procedimento a um novo nível, proporcionando não só cuidado com os fios e um momento de relaxamento, mas também cuidados com a pele.</p>
-              <ul>
-                <li>Durabilidade: 4 a 8 semanas</li>
-                <li>Incluso: Design + Tintura</li>
-              </ul>
-            </div>
-          </li>
-          <li class="procedimento-item">
-            <img src="slide/lashlifiting.jpeg" class="procedimento-img" alt="">
-            <div class="procedimento-info">
-              <h3 class="font-1-xl">Lash Lifting</h3><span class="font-2-m c8">Clique para saber mais ⇽</span>
-            </div>
-            <div class="procedimento-detalhes">
-              <p>Realce a beleza natural do seu olhar. Procedimento que alinha, curva e trata os fios desde a raiz, entregando expressividade por semanas.</p>
-              <ul>
-                <li>Durabilidade: Aproximadamente 30 dias</li>
-              </ul>
-            </div>
-          </li>
-        </ul>
+  <main id="conteudo">
+    <!-- HERO -->
+    <span id="sobre" class="ancora" aria-hidden="true"></span>
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <div class="hero__fundo" aria-hidden="true">
+        <span class="blob blob--1"></span><span class="blob blob--2"></span><span class="blob blob--3"></span>
       </div>
-      <button onclick="gtag_report_conversion('https://wa.me/5541984815419?text=Ol%C3%A1,%20gostaria%20de%20marcar%20um%20hor%C3%A1rio')" class="procedimento-contato container"><img src="img/whatsapp.svg" alt="">Agendar Agora</button>
-    </section>
-  </div>
-
-  <div class="depoimento-bg">
-    <section class="depoimento">
-      <div>
-        <img src="img/imagem-depoimento.png" alt="Mulher jovem com extensão de cílios direcionando seu olhar para baixo">
-      </div>
-      <div class="depoimento-conteudo">
-        <blockquote>
-          <p>Cara, eu tô amando o cílios. É a coisa mais linda do mundo, meu Deus do céu, eu tô apaixonada completamente, sério. Eu achei que ia me incomodar, fiquei bem preocupada na verdade, mas meu Deus do céu que coisa mais linda!</p>
-        </blockquote>
-        <a class="depoimento-nota" href="https://maps.app.goo.gl/ZJQpTcYREFtZoypR8" target="_blank" rel="noopener">★ 4,8 no Google, com 24 avaliações. Ver avaliações</a>
-      </div>
-    </section>
-  </div>
-
-  <div class="contato-bg">
-    <div class="contato container" id="contato">
-      <h1 class="container">Contato</h1>
-      <div class="contato-conteudo">
-        <div class="mapa">
-            <!-- Iframe moderno do Google Maps apuntando para Rua Maria Kuchinar Kloss, 252A -->
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3600.048387063686!2d-49.3444363!3d-25.4356907!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94dce30be62ac9ed%3A0x6b40283c748c9bf!2sR.%20Maria%20Kuchinar%20Kloss%2C%20252a%20-%20Curitiba%2C%20PR!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
-              width="100%"
-              height="350"
-              style="border:0; border-radius:8px;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade">
-            </iframe>
-
-            <!-- Botão auxiliar para abrir mapa direto no app do celular -->
-            <a href="https://maps.app.goo.gl/ZJQpTcYREFtZoypR8" target="_blank" class="btn-mapa">
-              Abrir no Google Maps
+      <div class="hero__inner wrap">
+        <div class="hero__texto">
+          <p class="eyebrow" data-anima>Cílios &amp; sobrancelhas · Curitiba</p>
+          <h1 id="hero-titulo" class="hero__titulo" data-anima>
+            <span class="linha">Realce o seu olhar</span>
+            <span class="linha"><em>com delicadeza</em></span>
+          </h1>
+          <p class="hero__lead" data-anima>Me chamo Iara e sou responsável pela sua autoestima, realçando seu olhar com estilo e delicadeza.</p>
+          <div class="hero__acoes" data-anima>
+            <a class="btn btn--ouro btn--grande" href="https://wa.me/5541984815419?text=Ol%C3%A1,%20vim%20do%20site%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio" data-wa>
+              <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg>
+              Agendar pelo WhatsApp
             </a>
+            <a class="btn btn--linha" href="#procedimentos">Ver procedimentos</a>
           </div>
-        <ul class="dados">
-          <li><a href="mailto:dellbeautystudio@gmail.com">dellbeautystudio@gmail.com</a></li>
-          <li><a href="tel:+5541984815419">+55 (41) 98481-5419</a></li>
-          <li>Rua Maria Kuchinar Kloss, 252A</li>
-          <li>Curitiba - PR</li>
-          <li>Terça a domingo</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+          <a class="nota-chip" href="https://maps.google.com/?cid=10954698361411157282" target="_blank" rel="noopener" data-anima>
+            <span class="estrelas" aria-hidden="true">★★★★★</span>
+            <span><strong>4,8</strong> no Google · 24 avaliações</span>
+          </a>
+        </div>
 
-  <footer class="footer-bg">
-    <div class="logo-footer">
-      <img src="img/logo-full.png" alt="Logo completo do Dell Beauty Studio">
-    </div>
-    <div class="footer container">
-      <div class="footer-contato">
-        <h3>CONTATO</h3>
-        <ul>
-          <li><a href="tel:+5541984815419">+55 41 98481-5419</a></li>
-          <li><a href="mailto:dellbeautystudio@gmail.com">dellbeautystudio@gmail.com</a></li>
-          <li>Rua Maria Kuchinar Kloss, 252A</li>
-          <li>Curitiba - PR</li>
-        </ul>
-        <div class="footer-redes">
-          <a href="https://www.instagram.com/dellbeauty.studio/"><img src="img/instagram.svg" alt=""></a>
-          <a href="https://www.facebook.com/profile.php?id=61577948300533"><img src="img/facebook.svg" alt=""></a>
-          <a href="https://wa.me/5541984815419?text=Ol%C3%A1,%20vim%20do%20site%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio" onclick="return gtag_report_conversion(this.href);"><img src="img/whatsapp.svg" alt=""></a>
+        <div class="hero__foto" data-anima>
+          <div class="arco" data-parallax>
+            <img
+              src="/assets/img/iara-800.webp"
+              srcset="/assets/img/iara-480.webp 480w, /assets/img/iara-800.webp 800w, /assets/img/iara-1000.webp 1000w"
+              sizes="(max-width: 860px) 86vw, 460px"
+              width="800" height="1000"
+              alt="Iara, do Dell Beauty Studio, segurando um estojo de cílios e uma pinça"
+              fetchpriority="high">
+          </div>
+          <div class="selo" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs><path id="circulo" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs>
+              <text><textPath href="#circulo">DELL BEAUTY STUDIO · CURITIBA · </textPath></text>
+            </svg>
+            <img src="/assets/img/monograma-96.webp" alt="" width="34" height="36">
+          </div>
         </div>
       </div>
-      <div class="footer-infos">
-        <h3>INFORMAÇÕES</h3>
-        <nav>
-          <ul>
-            <li><a href="#procedimentos">Procedimentos</a></li>
-            <li><a href="#contato">Contato</a></li>
-            <li><a href="#sobre">Sobre</a></li>
-          </ul>
-        </nav>
+    </section>
+
+    <!-- FAIXA -->
+    <div class="faixa" aria-hidden="true">
+      <div class="faixa__trilho">
+        <span>Extensão de cílios</span><i>✦</i><span>Brow lamination</span><i>✦</i><span>Lash lifting</span><i>✦</i><span>Design + tintura</span><i>✦</i>
+        <span>Extensão de cílios</span><i>✦</i><span>Brow lamination</span><i>✦</i><span>Lash lifting</span><i>✦</i><span>Design + tintura</span><i>✦</i>
       </div>
-      <p class="footer-copy c5">Dell Beauty Studio © Todos os direitos reservados</p>
+    </div>
+
+    <!-- PROCEDIMENTOS -->
+    <section class="secao procedimentos" id="procedimentos" aria-labelledby="proc-titulo">
+      <div class="wrap">
+        <header class="secao__topo">
+          <p class="eyebrow" data-anima>Procedimentos</p>
+          <h2 id="proc-titulo" data-anima>Escolha o seu <em>procedimento</em></h2>
+          <p class="secao__sub" data-anima>Toque em um procedimento para ver os detalhes e já chamar no WhatsApp.</p>
+        </header>
+
+        <ul class="cards">
+          <li class="card" data-anima>
+            <button class="card__btn" type="button" data-abre="d-cilios">
+              <span class="card__img"><img src="/assets/img/proc-cilios-420.webp" srcset="/assets/img/proc-cilios-420.webp 420w, /assets/img/proc-cilios-720.webp 720w" sizes="(max-width: 700px) 80vw, 360px" width="420" height="560" loading="lazy" alt="Olho com extensão de cílios volumosa"></span>
+              <span class="card__corpo">
+                <span class="card__num">01</span>
+                <span class="card__nome">Extensão de Cílios</span>
+                <span class="card__mais">Ver detalhes <span aria-hidden="true">→</span></span>
+              </span>
+            </button>
+          </li>
+          <li class="card" data-anima>
+            <button class="card__btn" type="button" data-abre="d-brow">
+              <span class="card__img"><img src="/assets/img/proc-brow-420.webp" srcset="/assets/img/proc-brow-420.webp 420w, /assets/img/proc-brow-720.webp 720w" sizes="(max-width: 700px) 80vw, 360px" width="420" height="560" loading="lazy" alt="Sobrancelha alinhada após brow lamination"></span>
+              <span class="card__corpo">
+                <span class="card__num">02</span>
+                <span class="card__nome">Brow Lamination</span>
+                <span class="card__mais">Ver detalhes <span aria-hidden="true">→</span></span>
+              </span>
+            </button>
+          </li>
+          <li class="card" data-anima>
+            <button class="card__btn" type="button" data-abre="d-lash">
+              <span class="card__img"><img src="/assets/img/proc-lash-420.webp" srcset="/assets/img/proc-lash-420.webp 420w, /assets/img/proc-lash-720.webp 720w" sizes="(max-width: 700px) 80vw, 360px" width="420" height="560" loading="lazy" alt="Cílios naturais curvados com lash lifting"></span>
+              <span class="card__corpo">
+                <span class="card__num">03</span>
+                <span class="card__nome">Lash Lifting</span>
+                <span class="card__mais">Ver detalhes <span aria-hidden="true">→</span></span>
+              </span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- DETALHES (janelas) -->
+    <dialog class="janela" id="d-cilios" aria-labelledby="d-cilios-t">
+      <div class="janela__caixa">
+        <button class="janela__fechar" type="button" data-fecha aria-label="Fechar">✕</button>
+        <img class="janela__img" src="/assets/img/proc-cilios-720.webp" width="720" height="960" alt="" loading="lazy">
+        <div class="janela__corpo">
+          <p class="eyebrow">Procedimento 01</p>
+          <h3 id="d-cilios-t">Extensão de Cílios</h3>
+          <p>Além de praticidade para o dia a dia, as extensões de cílios oferecem um jeito diferente de destacar seus olhos e aumentar sua autoestima.</p>
+          <p class="janela__rotulo">Efeitos</p>
+          <ul class="chips">
+            <li>Efeito Fox</li><li>Efeito Sirena</li><li>Brasileiro Padrão e Marrom</li><li>Efeito Glamour</li><li>Efeito Bomb 8D</li>
+          </ul>
+          <a class="btn btn--ouro" href="https://wa.me/5541984815419?text=Oii,%20gostaria%20de%20saber%20mais%20sobre%20Extens%C3%A3o%20de%20C%C3%ADlios" data-wa>
+            <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg>Agendar extensão de cílios
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="janela" id="d-brow" aria-labelledby="d-brow-t">
+      <div class="janela__caixa">
+        <button class="janela__fechar" type="button" data-fecha aria-label="Fechar">✕</button>
+        <img class="janela__img" src="/assets/img/proc-brow-720.webp" width="720" height="960" alt="" loading="lazy">
+        <div class="janela__corpo">
+          <p class="eyebrow">Procedimento 02</p>
+          <h3 id="d-brow-t">Brow Lamination</h3>
+          <p>A Brow Lamination Terapêutica leva o procedimento a um novo nível, proporcionando não só cuidado com os fios e um momento de relaxamento, mas também cuidados com a pele.</p>
+          <dl class="info">
+            <div><dt>Durabilidade</dt><dd>4 a 8 semanas</dd></div>
+            <div><dt>Incluso</dt><dd>Design + Tintura</dd></div>
+          </dl>
+          <a class="btn btn--ouro" href="https://wa.me/5541984815419?text=Oii,%20gostaria%20de%20saber%20mais%20sobre%20Brow%20Lamination" data-wa>
+            <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg>Agendar brow lamination
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="janela" id="d-lash" aria-labelledby="d-lash-t">
+      <div class="janela__caixa">
+        <button class="janela__fechar" type="button" data-fecha aria-label="Fechar">✕</button>
+        <img class="janela__img" src="/assets/img/proc-lash-720.webp" width="720" height="960" alt="" loading="lazy">
+        <div class="janela__corpo">
+          <p class="eyebrow">Procedimento 03</p>
+          <h3 id="d-lash-t">Lash Lifting</h3>
+          <p>Realce a beleza natural do seu olhar. Procedimento que alinha, curva e trata os fios desde a raiz, entregando expressividade por semanas.</p>
+          <dl class="info">
+            <div><dt>Durabilidade</dt><dd>Aproximadamente 30 dias</dd></div>
+          </dl>
+          <a class="btn btn--ouro" href="https://wa.me/5541984815419?text=Oii,%20gostaria%20de%20saber%20mais%20sobre%20Lash%20Lifting" data-wa>
+            <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg>Agendar lash lifting
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- DETALHES / GALERIA -->
+    <section class="secao galeria" aria-labelledby="gal-titulo">
+      <div class="wrap galeria__inner">
+        <div class="galeria__texto">
+          <p class="eyebrow" data-anima>Detalhes</p>
+          <h2 id="gal-titulo" data-anima>Cada fio no <em>seu lugar</em></h2>
+          <p data-anima>Um olhar realçado com naturalidade, feito com calma e atenção a cada detalhe.</p>
+        </div>
+        <div class="galeria__grade">
+          <figure data-anima><img src="/assets/img/g-cilios1-360.webp" srcset="/assets/img/g-cilios1-360.webp 360w, /assets/img/g-cilios1-700.webp 700w" sizes="(max-width: 700px) 70vw, 300px" width="360" height="360" loading="lazy" alt="Close de olho claro com extensão de cílios e sobrancelha definida"></figure>
+          <figure data-anima><img src="/assets/img/g-brow-360.webp" srcset="/assets/img/g-brow-360.webp 360w, /assets/img/g-brow-700.webp 700w" sizes="(max-width: 700px) 70vw, 300px" width="360" height="360" loading="lazy" alt="Escovinha rosa penteando a sobrancelha após brow lamination"></figure>
+          <figure data-anima><img src="/assets/img/g-cilios2-360.webp" srcset="/assets/img/g-cilios2-360.webp 360w, /assets/img/g-cilios2-700.webp 700w" sizes="(max-width: 700px) 70vw, 300px" width="360" height="360" loading="lazy" alt="Close de olho castanho com cílios alongados"></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- AVALIAÇÕES -->
+    <section class="secao avaliacoes" id="avaliacoes" aria-labelledby="av-titulo">
+      <div class="wrap">
+        <header class="secao__topo">
+          <p class="eyebrow" data-anima>Avaliações</p>
+          <h2 id="av-titulo" data-anima>Quem vem, <em>volta</em></h2>
+        </header>
+
+        <div class="nota" data-anima>
+          <div class="nota__numero">
+            <span class="nota__valor">4,8</span>
+            <span class="estrelas estrelas--grande" aria-hidden="true">★★★★★</span>
+            <span class="nota__fonte">24 avaliações no Google</span>
+          </div>
+          <a class="btn btn--linha" href="https://maps.google.com/?cid=10954698361411157282" target="_blank" rel="noopener">Ver todas no Google</a>
+        </div>
+
+        <!-- Avaliações copiadas do Perfil da Empresa no Google em 17/12/2026. Atualizar à mão quando mudar. -->
+        <div class="carrossel" data-carrossel>
+          <ul class="carrossel__trilho" tabindex="0" aria-label="Avaliações de clientes no Google">
+            <li class="aval">
+              <span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+              <blockquote>Ambiente muito relaxante, transmite muita paz, eu amei minha sobrancelha, trabalho impecável, com certeza voltarei mais vezes!</blockquote>
+              <p class="aval__autor"><span class="avatar" aria-hidden="true">F</span>Flavinha M. <small>no Google</small></p>
+            </li>
+            <li class="aval">
+              <span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+              <blockquote>Profissional maravilhosa! Cuidadosa nos detalhes desde o agendamento! E sem contar do trabalho impecável e duradouro da extensão de cílios! Simplesmente amei e recomendo!</blockquote>
+              <p class="aval__autor"><span class="avatar" aria-hidden="true">K</span>Kelly B. <small>no Google</small></p>
+            </li>
+            <li class="aval">
+              <span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+              <blockquote>Adorei o atendimento! A profissional é maravilhosa, muito atenciosa e cuidadosa em cada detalhe. O resultado ficou incrível, superou minhas expectativas. Com certeza voltarei! ✨</blockquote>
+              <p class="aval__autor"><span class="avatar" aria-hidden="true">S</span>Stephanie N. <small>no Google</small></p>
+            </li>
+            <li class="aval">
+              <span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+              <blockquote>Maravilhosa em tudo desde a recepção no agendamento até o atendimento, super atenciosa e uma excelente profissional! Recomendo de olhos fechados ❤️</blockquote>
+              <p class="aval__autor"><span class="avatar" aria-hidden="true">T</span>Talita S. <small>no Google</small></p>
+            </li>
+            <li class="aval">
+              <span class="estrelas" role="img" aria-label="5 de 5 estrelas">★★★★★</span>
+              <blockquote>Profissional maravilhosa!! Super recomendo. Melhor designer de sobrancelhas!!! Ameii!!</blockquote>
+              <p class="aval__autor"><span class="avatar" aria-hidden="true">P</span>Paulinne P. <small>no Google</small></p>
+            </li>
+          </ul>
+          <div class="carrossel__ctrl">
+            <button type="button" class="seta" data-dir="-1" aria-label="Avaliação anterior">←</button>
+            <div class="pontos" aria-hidden="true"></div>
+            <button type="button" class="seta" data-dir="1" aria-label="Próxima avaliação">→</button>
+          </div>
+        </div>
+
+        <figure class="depo" data-anima>
+          <img src="/assets/img/cliente-400.webp" srcset="/assets/img/cliente-400.webp 400w, /assets/img/cliente-660.webp 660w" sizes="(max-width: 700px) 60vw, 300px" width="400" height="500" loading="lazy" alt="Cliente com extensão de cílios olhando para baixo">
+          <figcaption>
+            <span class="depo__aspas" aria-hidden="true">“</span>
+            <blockquote>Cara, eu tô amando o cílios. É a coisa mais linda do mundo, meu Deus do céu, eu tô apaixonada completamente, sério. Eu achei que ia me incomodar, fiquei bem preocupada na verdade, mas meu Deus do céu que coisa mais linda!</blockquote>
+            <p class="depo__autor">Depoimento de cliente</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- COMO AGENDAR -->
+    <section class="secao passos" id="como-agendar" aria-labelledby="passos-titulo">
+      <div class="wrap">
+        <header class="secao__topo">
+          <p class="eyebrow" data-anima>Como agendar</p>
+          <h2 id="passos-titulo" data-anima>Simples, <em>em três passos</em></h2>
+        </header>
+        <ol class="passos__lista">
+          <li data-anima><span class="passos__n">1</span><h3>Escolha o procedimento</h3><p>Cílios, brow lamination ou lash lifting.</p></li>
+          <li data-anima><span class="passos__n">2</span><h3>Chame no WhatsApp</h3><p>A Iara responde e tira as suas dúvidas.</p></li>
+          <li data-anima><span class="passos__n">3</span><h3>Combine o horário</h3><p>Atendimento de terça a domingo.</p></li>
+        </ol>
+        <div class="passos__cta" data-anima>
+          <a class="btn btn--ouro btn--grande" href="https://wa.me/5541984815419?text=Ol%C3%A1,%20vim%20do%20site%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio" data-wa>
+            <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg>Agendar pelo WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section class="secao contato" id="contato" aria-labelledby="contato-titulo">
+      <div class="wrap contato__inner">
+        <div class="contato__texto">
+          <p class="eyebrow" data-anima>Contato</p>
+          <h2 id="contato-titulo" data-anima>Venha conhecer <em>o studio</em></h2>
+          <ul class="dados" data-anima>
+            <li>
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-pin"/></svg>
+              <span>Rua Maria Kuchinar Kloss, 252A<br>Campo Comprido · Curitiba, PR</span>
+            </li>
+            <li>
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-tel"/></svg>
+              <a href="tel:+5541984815419">(41) 98481-5419</a>
+            </li>
+            <li>
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-mail"/></svg>
+              <a href="mailto:dellbeautystudio@gmail.com">dellbeautystudio@gmail.com</a>
+            </li>
+            <li>
+              <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-relogio"/></svg>
+              <span>Terça a domingo</span>
+            </li>
+          </ul>
+          <div class="contato__acoes" data-anima>
+            <a class="btn btn--ouro" href="https://wa.me/5541984815419?text=Ol%C3%A1,%20vim%20do%20site%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio" data-wa>
+              <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg>WhatsApp
+            </a>
+            <a class="btn btn--linha" href="https://maps.google.com/?cid=10954698361411157282" target="_blank" rel="noopener">Como chegar</a>
+          </div>
+        </div>
+
+        <div class="mapa" data-anima data-mapa>
+          <img src="/assets/img/mapa-444.webp" width="444" height="553" loading="lazy" alt="Mapa do Campo Comprido com a localização do Dell Beauty Studio">
+          <button type="button" class="mapa__btn" data-mapa-btn>Abrir mapa interativo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="wrap rodape__inner">
+      <img class="rodape__logo" src="/assets/img/logo-full.webp" width="221" height="155" loading="lazy" alt="Dell Beauty Studio">
+      <nav aria-label="Rodapé">
+        <ul class="rodape__links">
+          <li><a href="#procedimentos">Procedimentos</a></li>
+          <li><a href="#avaliacoes">Avaliações</a></li>
+          <li><a href="#contato">Contato</a></li>
+        </ul>
+      </nav>
+      <ul class="redes">
+        <li><a href="https://www.instagram.com/iaradell.beauty/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-insta"/></svg></a></li>
+        <li><a href="https://www.facebook.com/profile.php?id=61577948300533" target="_blank" rel="noopener" aria-label="Facebook"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-face"/></svg></a></li>
+        <li><a href="https://wa.me/5541984815419?text=Ol%C3%A1,%20vim%20do%20site%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio" data-wa aria-label="WhatsApp"><svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg></a></li>
+      </ul>
+      <p class="rodape__copy">Dell Beauty Studio © <span data-ano>2026</span> · Todos os direitos reservados</p>
     </div>
   </footer>
 
-  <script type="module" src="js/main.js"></script>
-  <!-- Botão Flutuante do WhatsApp -->
-  <a href="https://wa.me/5541984815419?text=Oii,%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20procedimentos!" class="whatsapp-flutuante" target="_blank" aria-label="Enviar mensagem no WhatsApp" onclick="return gtag_report_conversion(this.href);">
-    <img src="img/whatsapp.svg" alt="Ícone do WhatsApp">
+  <a class="wa-flutuante" href="https://wa.me/5541984815419?text=Oii,%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20procedimentos!" data-wa aria-label="Conversar no WhatsApp" data-wa-flutuante>
+    <svg aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg>
   </a>
 
-
+  <!-- Ícones -->
+  <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="i-whats" viewBox="0 0 734 759"><path fill="currentColor" d="M167.133 233.538C170.942 203.413 210.092 162.471 241.163 167.014L241.113 166.965C271.35 172.711 295.286 224.754 308.783 248.155C318.347 265.134 312.137 282.337 303.217 289.596C291.183 299.294 272.366 312.677 276.314 326.113C283.333 350 366.667 433.333 407.653 457.023C423.167 465.99 434.417 442.34 444.023 430.223C451.003 420.903 468.22 415.333 485.16 424.533C510.46 439.267 534.293 456.39 556.333 475.667C567.34 484.867 569.923 498.463 562.297 512.833C548.863 538.143 510.01 571.52 481.807 564.737C432.547 552.893 233.333 475.667 169.344 251.934C165.746 241.349 166.652 237.348 167.133 233.538Z"/><path fill="currentColor" fill-rule="evenodd" d="M366.667 733.333C325.88 733.333 303.313 728.957 266.667 716.667L196.481 751.76C152.154 773.923 100 741.69 100 692.13V616.667C28.2183 549.733 0 472.557 0 366.667C0 164.162 164.162 0 366.667 0C569.17 0 733.333 164.162 733.333 366.667C733.333 569.17 569.17 733.333 366.667 733.333ZM166.667 587.677L145.465 567.907C89.6957 515.907 66.6667 457.77 66.6667 366.667C66.6667 200.981 200.981 66.6667 366.667 66.6667C532.353 66.6667 666.667 200.981 666.667 366.667C666.667 532.353 532.353 666.667 366.667 666.667C333.81 666.667 318.4 663.7 287.865 653.46L261.616 644.657L166.667 692.13V587.677Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M5 4h3l1.5 4-2 1.3a11 11 0 0 0 7.2 7.2l1.3-2L20 16v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="m3.5 6 8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+    <symbol id="i-face" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.5" d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8Z"/></symbol>
+  </svg>
 </body>
-
 </html>
-
-
-
