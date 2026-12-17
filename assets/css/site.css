@@ -493,3 +493,7 @@ span.mapa__btn { white-space: nowrap; }
 
 /* Horários (provisórios de dezembro) */
 .horarios small { display: block; font-size: .72rem; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; color: var(--ouro-escuro); margin-bottom: .2em; }
+/* 4 procedimentos: 4 colunas no desktop largo, 2 no médio */
+.cards { grid-template-columns: repeat(4, 1fr); }
+.card__nome { overflow-wrap: anywhere; }
+@media (max-width: 1100px) and (min-width: 761px) { .cards { grid-template-columns: repeat(2, 1fr); } }
