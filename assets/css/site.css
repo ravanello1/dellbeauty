@@ -545,4 +545,4 @@ span.mapa__btn { white-space: nowrap; }
 .chips--vol { gap: .4rem; margin-top: -.3rem; }
 .chips--vol li { font-size: .8rem; padding: .32rem .75rem; }
 .chips--vol .chips__destaque { display: inline-flex; align-items: center; gap: .45rem; background: var(--branco); border: 1px solid var(--ouro); color: var(--tinta); font-weight: 500; }
-.selo { font-size: .66rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--ouro-escuro); padding: .15rem .45rem; border-radius: 999px; }
+.chips__selo { font-size: .66rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--ouro-escuro); padding: .15rem .45rem; border-radius: 999px; }
