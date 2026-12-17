@@ -555,3 +555,21 @@ span.mapa__btn { white-space: nowrap; }
 .janela__corpo .btn { position: sticky; bottom: 12px; z-index: 1; box-shadow: 0 10px 30px -8px rgba(43,35,33,.45); }
 @media (max-width: 700px) { .janela__corpo .btn { bottom: calc(10px + env(safe-area-inset-bottom)); } }
 .janela__corpo .btn { align-self: stretch; justify-content: center; }
+
+/* Escolha dentro das janelas: tipo e volume mudam a mensagem do WhatsApp */
+.escolha { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: .45rem; }
+.escolha legend { padding: 0; margin-bottom: .45rem; }
+.tipo { position: relative; display: block; cursor: pointer; padding: .6rem .9rem .65rem; border-radius: 14px; background: var(--branco); border: 1px solid var(--linha); border-left: 3px solid var(--ouro); transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; -webkit-tap-highlight-color: transparent; }
+.tipo__nome { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; font-family: var(--serif); font-size: 1.1rem; font-weight: 600; line-height: 1.2; color: var(--tinta); }
+.tipo__info { display: block; margin-top: .15rem; font-size: .82rem; line-height: 1.4; color: var(--suave); }
+.tipo:hover { border-color: var(--ouro); }
+.tipo:active { transform: scale(.99); }
+.tipo.escolhido, .tipo:has(input:checked) { border-color: var(--ouro); box-shadow: 0 0 0 1px var(--ouro), 0 6px 18px rgba(138,103,43,.14); }
+.tipo.escolhido .tipo__nome::after, .tipo:has(input:checked) .tipo__nome::after { content: "✓"; position: absolute; top: -.5rem; right: -.4rem; width: 1.35rem; height: 1.35rem; border-radius: 50%; background: var(--ouro-escuro); color: #fff; font-family: var(--sans); font-size: .75rem; display: grid; place-items: center; }
+.tipo:has(input:focus-visible), .chip:has(input:focus-visible) { outline: 2px solid var(--ouro-escuro); outline-offset: 2px; }
+.chip { display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; padding: .4rem .85rem; border-radius: 999px; background: var(--blush); color: #6E3F3B; font-size: .84rem; border: 1px solid transparent; transition: background .2s ease, border-color .2s ease, color .2s ease; -webkit-tap-highlight-color: transparent; }
+.chips--vol .chip { font-size: .8rem; padding: .32rem .75rem; }
+.chips--vol .chip.chips__destaque { background: var(--branco); border-color: var(--ouro); color: var(--tinta); font-weight: 500; }
+.chip.escolhido, .chip:has(input:checked) { background: var(--ouro-escuro); border-color: var(--ouro-escuro); color: #fff; }
+.chip.escolhido .chips__selo, .chip:has(input:checked) .chips__selo { background: #fff; color: var(--ouro-escuro); }
+.chip.indisponivel, .chip:has(input:disabled) { opacity: .45; cursor: not-allowed; text-decoration: line-through; }

@@ -118,6 +118,33 @@
     $$('[data-fecha]', d).forEach((b) => b.addEventListener('click', () => fecharJanela(d)));
   });
 
+  /* Mensagem do WhatsApp conforme a escolha dentro da janela */
+  $$('dialog.janela').forEach((d) => {
+    const btn = $('a[data-wa][data-wa-base]', d);
+    if (!btn) return;
+    const txt = $('.btn__txt', btn);
+    const base = btn.dataset.waBase;
+    const rotuloPadrao = btn.dataset.waRotulo || (txt ? txt.textContent : '');
+    const opcoes = $$('input[type="radio"][data-parte]', d);
+    const atualizar = () => {
+      const tipo = opcoes.find((i) => i.name.endsWith('-tipo') && i.checked);
+      opcoes.forEach((i) => {
+        if (!i.dataset.tipos) return;
+        const pode = !tipo || i.dataset.tipos.split(' ').includes(tipo.value);
+        i.disabled = !pode;
+        if (!pode) i.checked = false;
+        i.closest('label').classList.toggle('indisponivel', !pode);
+      });
+      const escolhidas = opcoes.filter((i) => i.checked);
+      opcoes.forEach((i) => i.closest('label').classList.toggle('escolhido', i.checked));
+      const msg = base + escolhidas.map((i) => i.dataset.parte).join('') + '.';
+      btn.href = 'https://wa.me/5541984815419?text=' + encodeURIComponent(msg);
+      if (txt) txt.textContent = escolhidas.length ? 'Agendar ' + escolhidas.map((i) => i.dataset.rotulo).join(' · ') : rotuloPadrao;
+    };
+    opcoes.forEach((i) => i.addEventListener('change', atualizar));
+    atualizar();
+  });
+
   /* Carrossel de avaliações */
   $$('[data-carrossel]').forEach((c) => {
     const trilho = $('.carrossel__trilho', c);

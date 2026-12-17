@@ -27,12 +27,12 @@
   <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/img/iara-800.webp" imagesrcset="/assets/img/iara-480.webp 480w, /assets/img/iara-800.webp 800w, /assets/img/iara-1000.webp 1000w" imagesizes="(max-width: 860px) 260px, 460px" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261217g">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261217h">
 
   <!-- Google tag (gtag.js): medição do anúncio do Google Ads (clique de saída para o WhatsApp) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18009082379"></script>
   <script src="/assets/js/gtag-init.js"></script>
-  <script src="/assets/js/site.js?v=20261217g" defer></script>
+  <script src="/assets/js/site.js?v=20261217h" defer></script>
 
   <script type="application/ld+json">
   {
@@ -234,28 +234,35 @@
           <p class="eyebrow">Procedimento 01</p>
           <h3 id="d-cilios-t">Extensão de Cílios</h3>
           <p class="janela__apartir">A partir de <strong>R$ 135,00</strong> <span>· sessão de 1h30 a 2h30</span></p>
-          <p class="janela__rotulo">Escolha o tipo</p>
-          <dl class="tipos tipos--compacto">
-            <div>
-              <dt>Tradicional <span class="tipos__preco">R$ 180,00</span></dt>
-              <dd>Manutenção de R$ 115,00 a R$ 130,00, a cada 15 a 25 dias</dd>
+          <fieldset class="escolha">
+            <legend class="janela__rotulo">Escolha o tipo</legend>
+            <div class="tipos tipos--compacto">
+              <label class="tipo">
+                <input class="sr" type="radio" name="cil-tipo" value="tradicional" data-parte=" Tradicional (R$ 180,00)" data-rotulo="Tradicional">
+                <span class="tipo__nome">Tradicional <span class="tipos__preco">R$ 180,00</span></span>
+                <span class="tipo__info">Manutenção de R$ 115,00 a R$ 130,00, a cada 15 a 25 dias</span>
+              </label>
+              <label class="tipo">
+                <input class="sr" type="radio" name="cil-tipo" value="capping" data-parte=" Capping (R$ 230,00)" data-rotulo="Capping">
+                <span class="tipo__nome">Capping <span class="tipos__preco">R$ 230,00</span></span>
+                <span class="tipo__info">Dura 30 dias ou mais, sem manutenção</span>
+              </label>
+              <label class="tipo tipos__menor">
+                <input class="sr" type="radio" name="cil-tipo" value="express" data-parte=" Express (R$ 135,00)" data-rotulo="Express">
+                <span class="tipo__nome">Express <span class="tipos__preco">R$ 135,00</span></span>
+                <span class="tipo__info">Dura de 15 a 20 dias, sem manutenção</span>
+              </label>
             </div>
-            <div>
-              <dt>Capping <span class="tipos__preco">R$ 230,00</span></dt>
-              <dd>Dura 30 dias ou mais, sem manutenção</dd>
+          </fieldset>
+          <fieldset class="escolha">
+            <legend class="janela__rotulo">Escolha o volume</legend>
+            <div class="chips chips--vol">
+              <label class="chip chips__destaque"><input class="sr" type="radio" name="cil-vol" value="Brasileiro" data-parte=", volume Brasileiro" data-rotulo="Brasileiro">Brasileiro <span class="chips__selo">Mais procurado</span></label>
+              <label class="chip"><input class="sr" type="radio" name="cil-vol" value="Egípcio 4D ou 5D" data-parte=", volume Egípcio 4D ou 5D" data-rotulo="Egípcio 4D ou 5D">Egípcio 4D ou 5D</label>
+              <label class="chip"><input class="sr" type="radio" name="cil-vol" value="Fox/Sirena" data-parte=", volume Fox/Sirena" data-rotulo="Fox/Sirena" data-tipos="tradicional capping">Fox/Sirena</label>
+              <label class="chip"><input class="sr" type="radio" name="cil-vol" value="Glamour" data-parte=", volume Glamour" data-rotulo="Glamour">Glamour</label>
             </div>
-            <div class="tipos__menor">
-              <dt>Express <span class="tipos__preco">R$ 135,00</span></dt>
-              <dd>Dura de 15 a 20 dias, sem manutenção</dd>
-            </div>
-          </dl>
-          <p class="janela__rotulo">Volumes</p>
-          <ul class="chips chips--vol" aria-label="Volumes disponíveis">
-            <li class="chips__destaque">Brasileiro <span class="chips__selo">Mais procurado</span></li>
-            <li>Egípcio 4D ou 5D</li>
-            <li>Fox/Sirena</li>
-            <li>Glamour</li>
-          </ul>
+          </fieldset>
           <p class="janela__desc">Além de praticidade para o dia a dia, as extensões de cílios oferecem um jeito diferente de destacar seus olhos e aumentar sua autoestima.</p>
           <details class="janela__mais">
             <summary>Manutenção, volumes e detalhes de cada tipo</summary>
@@ -269,8 +276,8 @@
             </div>
           </details>
           <p class="janela__nota">Depois da aplicação, a Iara envia pelo WhatsApp as orientações de cuidados.</p>
-          <a class="btn btn--ouro" href="https://wa.me/5541984815419?text=Oii,%20gostaria%20de%20saber%20mais%20sobre%20Extens%C3%A3o%20de%20C%C3%ADlios" data-wa>
-            <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg>Agendar extensão de cílios
+          <a class="btn btn--ouro" href="https://wa.me/5541984815419?text=Oi%2C%20Iara%21%20Vim%20pelo%20site%20e%20quero%20agendar%20a%20extens%C3%A3o%20de%20c%C3%ADlios." data-wa data-wa-base="Oi, Iara! Vim pelo site e quero agendar a extensão de cílios" data-wa-rotulo="Agendar extensão de cílios">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg><span class="btn__txt">Agendar extensão de cílios</span>
           </a>
         </div>
       </div>
@@ -290,8 +297,8 @@
             <div><dt>Durabilidade</dt><dd>4 a 8 semanas</dd></div>
             <div><dt>Incluso</dt><dd>Design + Tintura</dd></div>
           </dl>
-          <a class="btn btn--ouro" href="https://wa.me/5541984815419?text=Oii,%20gostaria%20de%20saber%20mais%20sobre%20Brow%20Lamination" data-wa>
-            <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg>Agendar brow lamination
+          <a class="btn btn--ouro" href="https://wa.me/5541984815419?text=Oi%2C%20Iara%21%20Vim%20pelo%20site%20e%20quero%20agendar%20o%20brow%20lamination%20%28R%24%20150%2C00%29." data-wa>
+            <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg><span class="btn__txt">Agendar brow lamination</span>
           </a>
         </div>
       </div>
@@ -310,8 +317,8 @@
             <div><dt>Duração da sessão</dt><dd>1h30</dd></div>
             <div><dt>Durabilidade</dt><dd>Aproximadamente 30 dias</dd></div>
           </dl>
-          <a class="btn btn--ouro" href="https://wa.me/5541984815419?text=Oii,%20gostaria%20de%20saber%20mais%20sobre%20Lash%20Lifting" data-wa>
-            <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg>Agendar lash lifting
+          <a class="btn btn--ouro" href="https://wa.me/5541984815419?text=Oi%2C%20Iara%21%20Vim%20pelo%20site%20e%20quero%20agendar%20o%20lash%20lifting%20%28R%24%20150%2C00%29." data-wa>
+            <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg><span class="btn__txt">Agendar lash lifting</span>
           </a>
         </div>
       </div>
@@ -325,12 +332,23 @@
           <p class="eyebrow">Procedimento 04</p>
           <h3 id="d-design-t">Design de Sobrancelha</h3>
           <p>Um design pensado para o formato do seu rosto, que alinha e valoriza as sobrancelhas com naturalidade.</p>
-          <dl class="info">
-            <div><dt>Sem henna</dt><dd>R$ 45,00 · 15 min</dd></div>
-            <div><dt>Com henna</dt><dd>R$ 60,00 · 30 min</dd></div>
-          </dl>
-          <a class="btn btn--ouro" href="https://wa.me/5541984815419?text=Oii,%20gostaria%20de%20saber%20mais%20sobre%20Design%20de%20Sobrancelha" data-wa>
-            <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg>Agendar design de sobrancelha
+          <fieldset class="escolha">
+            <legend class="janela__rotulo">Escolha a opção</legend>
+            <div class="tipos tipos--compacto">
+              <label class="tipo">
+                <input class="sr" type="radio" name="design-op" value="sem-henna" data-parte=" sem henna (R$ 45,00)" data-rotulo="design sem henna">
+                <span class="tipo__nome">Sem henna <span class="tipos__preco">R$ 45,00</span></span>
+                <span class="tipo__info">Sessão de 15 min</span>
+              </label>
+              <label class="tipo">
+                <input class="sr" type="radio" name="design-op" value="com-henna" data-parte=" com henna (R$ 60,00)" data-rotulo="design com henna">
+                <span class="tipo__nome">Com henna <span class="tipos__preco">R$ 60,00</span></span>
+                <span class="tipo__info">Sessão de 30 min</span>
+              </label>
+            </div>
+          </fieldset>
+          <a class="btn btn--ouro" href="https://wa.me/5541984815419?text=Oi%2C%20Iara%21%20Vim%20pelo%20site%20e%20quero%20agendar%20o%20design%20de%20sobrancelha." data-wa data-wa-base="Oi, Iara! Vim pelo site e quero agendar o design de sobrancelha" data-wa-rotulo="Agendar design de sobrancelha">
+            <svg class="ico" aria-hidden="true" viewBox="0 0 734 759"><use href="#i-whats"/></svg><span class="btn__txt">Agendar design de sobrancelha</span>
           </a>
         </div>
       </div>
