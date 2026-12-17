@@ -505,3 +505,5 @@ span.mapa__btn { white-space: nowrap; }
 .tipos dd { margin: .3rem 0 0; font-size: .86rem; line-height: 1.5; color: var(--suave); }
 .tipos dd.tipos__vol { font-size: .78rem; color: #6E3F3B; }
 .card__preco { font-size: .84rem; font-weight: 500; color: var(--ouro-escuro); margin-top: .1rem; }
+.card__tempo { font-size: .78rem; color: var(--suave); margin-top: .1rem; }
+.janela__nota { font-size: .82rem; color: var(--suave) !important; margin-top: .4rem; }
