@@ -583,6 +583,7 @@ span.mapa__btn { white-space: nowrap; }
 
 /* Antes e depois na janela: miniatura do volume escolhido */
 .amostra[hidden] { display: none; }
+.amostra:not([hidden]) ~ .amostra:not([hidden]) { margin-top: .5rem; }
 .amostra { scroll-margin-bottom: 96px; animation: amostra-entra .45s var(--ease) both; }
 @keyframes amostra-entra { from { opacity: 0; transform: translateY(6px); } }
 .amostra__btn { display: flex; align-items: center; gap: .5rem; width: 100%; padding: .4rem; border-radius: 16px; background: var(--branco); border: 1px solid var(--linha); cursor: pointer; text-align: left; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
