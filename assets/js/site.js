@@ -139,18 +139,4 @@
     atualizar();
   });
 
-  /* Mapa: carrega o Google Maps só quando a pessoa pede (deixa a página leve) */
-  const mapa = $('[data-mapa]');
-  const mapaBtn = $('[data-mapa-btn]');
-  if (mapa && mapaBtn) {
-    mapaBtn.addEventListener('click', () => {
-      const f = document.createElement('iframe');
-      f.src = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3600.048387063686!2d-49.3444363!3d-25.4356907!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94dce30be62ac9ed%3A0x6b40283c748c9bf!2sR.%20Maria%20Kuchinar%20Kloss%2C%20252a%20-%20Curitiba%2C%20PR!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr';
-      f.title = 'Mapa com a localização do Dell Beauty Studio';
-      f.loading = 'lazy';
-      f.referrerPolicy = 'no-referrer-when-downgrade';
-      f.allowFullscreen = true;
-      mapa.replaceChildren(f);
-    }, { once: true });
-  }
 })();
