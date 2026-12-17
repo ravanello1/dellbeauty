@@ -467,3 +467,9 @@ h2 em, h1 em { font-style: italic; color: var(--ouro-escuro); }
 
 /* Telas de toque: sem o brilho de hover no botão dourado */
 @media (hover: none) { .btn--ouro::after { display: none; } }
+
+/* Celular: Detalhes mais perto dos procedimentos */
+@media (max-width: 860px) {
+  .procedimentos { padding-bottom: 1.25rem; }
+  .galeria { padding-top: 2.75rem; }
+}
