@@ -554,3 +554,4 @@ span.mapa__btn { white-space: nowrap; }
 /* Botão de agendar sempre à vista dentro da janela, também no computador */
 .janela__corpo .btn { position: sticky; bottom: 12px; z-index: 1; box-shadow: 0 10px 30px -8px rgba(43,35,33,.45); }
 @media (max-width: 700px) { .janela__corpo .btn { bottom: calc(10px + env(safe-area-inset-bottom)); } }
+.janela__corpo .btn { align-self: stretch; justify-content: center; }
