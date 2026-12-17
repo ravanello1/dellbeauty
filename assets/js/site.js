@@ -132,8 +132,10 @@
       /* Grupos que só aparecem com um tipo (data-so) ou somem com ele (data-nao) */
       $$('[data-so], [data-nao]', d).forEach((g) => {
         const mostra = g.dataset.so ? g.dataset.so === valor : g.dataset.nao !== valor;
+        const apareceu = mostra && g.hidden && g.dataset.so;
         g.hidden = !mostra;
         if (!mostra) $$('input', g).forEach((i) => { i.checked = false; });
+        if (apareceu && iniciado) g.scrollIntoView({ block: 'center', behavior: calmo.matches ? 'auto' : 'smooth' });
       });
       opcoes.forEach((i) => {
         if (!i.dataset.tipos) return;
@@ -149,8 +151,10 @@
       btn.href = 'https://wa.me/5541984815419?text=' + encodeURIComponent(msg);
       if (txt) txt.textContent = escolhidas.length ? 'Agendar ' + escolhidas.map((i) => i.dataset.rotulo).join(' · ') : rotuloPadrao;
     };
+    let iniciado = false;
     opcoes.forEach((i) => i.addEventListener('change', atualizar));
     atualizar();
+    iniciado = true;
   });
 
   /* Carrossel de avaliações */
