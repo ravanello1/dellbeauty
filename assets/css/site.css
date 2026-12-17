@@ -473,3 +473,6 @@ h2 em, h1 em { font-style: italic; color: var(--ouro-escuro); }
   .procedimentos { padding-bottom: 1.25rem; }
   .galeria { padding-top: 2.75rem; }
 }
+
+/* Carrosséis no toque: só rolam na horizontal, e o arrasto vertical volta para a página */
+.cards, .carrossel__trilho { overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x pan-y; }
