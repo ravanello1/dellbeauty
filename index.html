@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cookie&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap" rel="stylesheet">
   <link rel="shortcut icon" href="img/logo-nav-2.png" type="image/x-icon">
   <title>Dell Beauty Studio</title>
 
@@ -23,15 +23,21 @@
   <!-- Event snippet for Clique de saída conversion page -->
   <script>
     function gtag_report_conversion(url) {
+      // Abre o WhatsApp mesmo se o Google não responder (bloqueador de anúncios, rede lenta).
+      var redirecionou = false;
       var callback = function () {
+        if (redirecionou) return;
+        redirecionou = true;
         if (typeof(url) != 'undefined') {
           window.location = url;
         }
       };
       gtag('event', 'conversion', {
         'send_to': 'AW-18009082379/kNXOCIWU6L8cEIuUs4tD',
-        'event_callback': callback
+        'event_callback': callback,
+        'event_timeout': 1000
       });
+      setTimeout(callback, 1200);
       return false;
     }
   </script>
@@ -55,13 +61,12 @@
       <div class="intro-conteudo">
         <h1 class="c10 intro-title">Dell Beauty</h1>
         <p>Me chamo Iara e sou responsável pela sua autoestima, realçando seu olhar com estilo e delicadeza.</p>
-        <button onclick="gtag_report_conversion('https://wa.me/5541984815419?text=Ol%C3%A1,%20vim%20do%20site%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio')" class="contato1">CONTATO</button>
+        <button onclick="gtag_report_conversion('https://wa.me/5541984815419?text=Ol%C3%A1,%20vim%20do%20site%20e%20gostaria%20de%20marcar%20um%20hor%C3%A1rio')" class="contato1">Agendar pelo WhatsApp</button>
       </div>
       <picture>
         <source media="(max-width: 800px)" srcset="./img/iara2.png">
-        <img src="img/iara2.png" alt="Foto da profissional fazendo seu próprio cílios">
+        <img src="img/iara2.png" alt="Foto da profissional Iara mostrando os próprios cílios">
       </picture>
-    </div>
     </div>
   </main>
 
@@ -121,12 +126,13 @@
   <div class="depoimento-bg">
     <section class="depoimento">
       <div>
-        <img src="img/imagem-depoimento.png" alt="Mulher jovem com extensÃ£o de cÃ­lios direcionando seu olhar para baixo">
+        <img src="img/imagem-depoimento.png" alt="Mulher jovem com extensão de cílios direcionando seu olhar para baixo">
       </div>
       <div class="depoimento-conteudo">
         <blockquote>
           <p>Cara, eu tô amando o cílios. É a coisa mais linda do mundo, meu Deus do céu, eu tô apaixonada completamente, sério. Eu achei que ia me incomodar, fiquei bem preocupada na verdade, mas meu Deus do céu que coisa mais linda!</p>
         </blockquote>
+        <a class="depoimento-nota" href="https://maps.app.goo.gl/ZJQpTcYREFtZoypR8" target="_blank" rel="noopener">★ 4,8 no Google, com 24 avaliações. Ver avaliações</a>
       </div>
     </section>
   </div>
@@ -138,7 +144,7 @@
         <div class="mapa">
             <!-- Iframe moderno do Google Maps apuntando para Rua Maria Kuchinar Kloss, 252A -->
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3600.048387063686!2d-49.3245453!3d-25.5367605!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94dce30be62ac9ed%3A0x6b40283c748c9bf!2sR.%20Maria%20Kuchinar%20Kloss%2C%20252a%20-%20Curitiba%2C%20PR!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3600.048387063686!2d-49.3444363!3d-25.4356907!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94dce30be62ac9ed%3A0x6b40283c748c9bf!2sR.%20Maria%20Kuchinar%20Kloss%2C%20252a%20-%20Curitiba%2C%20PR!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
               width="100%"
               height="350"
               style="border:0; border-radius:8px;"
@@ -153,11 +159,11 @@
             </a>
           </div>
         <ul class="dados">
-          <li>dellbeautystudio@gmail.com</li>
-          <li>+55 (41) 98481-5419</li>
+          <li><a href="mailto:dellbeautystudio@gmail.com">dellbeautystudio@gmail.com</a></li>
+          <li><a href="tel:+5541984815419">+55 (41) 98481-5419</a></li>
           <li>Rua Maria Kuchinar Kloss, 252A</li>
           <li>Curitiba - PR</li>
-          <li>Terça à Domingo</li>
+          <li>Terça a domingo</li>
         </ul>
       </div>
     </div>
@@ -171,8 +177,8 @@
       <div class="footer-contato">
         <h3>CONTATO</h3>
         <ul>
-          <li>+55 41 98481-5419</li>
-          <li>dellbeautystudio@gmail.com</li>
+          <li><a href="tel:+5541984815419">+55 41 98481-5419</a></li>
+          <li><a href="mailto:dellbeautystudio@gmail.com">dellbeautystudio@gmail.com</a></li>
           <li>Rua Maria Kuchinar Kloss, 252A</li>
           <li>Curitiba - PR</li>
         </ul>
@@ -186,7 +192,7 @@
         <h3>INFORMAÇÕES</h3>
         <nav>
           <ul>
-            <li><a href="#procedimentos">Procedimento</a>s</li>
+            <li><a href="#procedimentos">Procedimentos</a></li>
             <li><a href="#contato">Contato</a></li>
             <li><a href="#sobre">Sobre</a></li>
           </ul>
