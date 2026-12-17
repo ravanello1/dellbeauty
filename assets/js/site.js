@@ -38,8 +38,9 @@
 
   /* Paralaxe suave na foto da Iara */
   const fotoHero = $('[data-parallax] img');
+  const telaGrande = window.matchMedia('(min-width: 861px) and (hover: hover)');
   function paralaxe(y) {
-    if (!fotoHero || calmo.matches || y > window.innerHeight * 1.2) return;
+    if (!fotoHero || calmo.matches || !telaGrande.matches || y > window.innerHeight * 1.2) return;
     fotoHero.style.setProperty('--px', (y * -0.06).toFixed(1) + 'px');
   }
   aoRolar();
