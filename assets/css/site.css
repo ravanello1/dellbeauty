@@ -509,3 +509,4 @@ span.mapa__btn { white-space: nowrap; }
 .janela__nota { font-size: .82rem; color: var(--suave) !important; margin-top: .4rem; }
 .passos__pos { text-align: center; color: var(--suave); font-size: .92rem; max-width: 34rem; margin: 1.6rem auto 0; }
 .janela__nota + .btn { margin-top: 1rem; }
+.tipos dd strong { color: var(--tinta); font-weight: 600; }
