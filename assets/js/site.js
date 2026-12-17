@@ -265,11 +265,13 @@
     itens.forEach(() => pontos.appendChild(document.createElement('span')));
     const passo = () => itens[0].getBoundingClientRect().width + parseFloat(getComputedStyle(trilho).columnGap || 0);
     const atualizar = () => {
-      const max = trilho.scrollWidth - trilho.clientWidth - 2;
+      const max = trilho.scrollWidth - trilho.clientWidth;
+      /* o padding e o snap deixam o trilho parar alguns px fora do 0 e do fim */
+      const folga = passo() * 0.4;
       const i = Math.round(trilho.scrollLeft / passo());
       $$('span', pontos).forEach((p, k) => p.classList.toggle('ativo', k === Math.min(i, itens.length - 1)));
-      ant.disabled = trilho.scrollLeft <= 2;
-      prox.disabled = trilho.scrollLeft >= max;
+      ant.disabled = trilho.scrollLeft < folga;
+      prox.disabled = trilho.scrollLeft > max - folga;
     };
     [ant, prox].forEach((b) => b.addEventListener('click', () => trilho.scrollBy({ left: passo() * Number(b.dataset.dir), behavior: calmo.matches ? 'auto' : 'smooth' })));
     trilho.addEventListener('scroll', () => requestAnimationFrame(atualizar), { passive: true });
