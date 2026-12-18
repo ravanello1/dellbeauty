@@ -1,13 +1,18 @@
-/* Simulação da extensão de cílios na janela "Extensão de Cílios".
+/* Simulação da extensão de cílios: na janela "Extensão de Cílios" (index.html) e no espelho
+   da página /prove (prove.html).
    Tudo roda no navegador da cliente: a foto nunca é enviada a servidor nenhum, não é salva
-   e é apagada da memória quando a janela fecha. A detecção dos pontos do rosto usa o
-   MediaPipe Face Landmarker, hospedado no próprio site em /assets/vendor/mediapipe-1.4.0/. */
+   e é apagada da memória quando a janela fecha (ou quando ela sai da página). A detecção dos
+   pontos do rosto usa o MediaPipe Face Landmarker, hospedado no próprio site em
+   /assets/vendor/mediapipe-1.4.0/. */
 (() => {
   'use strict';
 
-  const janela = document.getElementById('d-cilios');
-  const sim = janela && janela.querySelector('[data-sim]');
-  if (!sim) return;
+  /* [data-sim] é a área da simulação; os chips de volume (input name="cil-vol") ficam na janela
+     (dialog) ou no elemento marcado com [data-sim-raiz] em volta dela */
+  const sim = document.querySelector('[data-sim]');
+  const janela = sim && sim.closest('dialog, [data-sim-raiz]');
+  if (!janela) return;
+  const pagina = janela.matches('dialog') ? 'janela' : 'espelho'; /* para a medição de uso */
 
   /* ===================== Como cada volume é desenhado =====================
      Os cílios são desenhados fio a fio, em 3D, sobre a pálpebra de cada olho: cada fio sai da
@@ -99,8 +104,17 @@
   };
   const rolarAte = (el) => {
     const calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (pagina === 'espelho') {
+      /* No espelho, os volumes ficam logo abaixo: o espelho vai para o topo da tela, para
+         caberem os dois (se ele já está lá em cima, nada se mexe) */
+      const r = sim.getBoundingClientRect();
+      if (r.top < 0 || r.top > 40) window.scrollBy({ top: r.top - 8, behavior: calmo ? 'auto' : 'smooth' });
+      return;
+    }
     el.scrollIntoView({ block: 'nearest', behavior: calmo ? 'auto' : 'smooth' });
   };
+
+  const ONDE = pagina === 'janela' ? 'acima' : 'abaixo'; /* onde ficam os chips de volume */
 
   const ERROS = {
     negada: 'Não foi possível abrir a câmera porque o acesso foi negado. Você pode liberar a câmera nas configurações do navegador ou escolher uma foto da galeria.',
@@ -110,15 +124,27 @@
     pequeno: 'O rosto ficou pequeno demais na foto. Use uma foto mais de perto, com o rosto ocupando boa parte da imagem.',
     fechados: 'Parece que os olhos estão fechados nesta foto. Use uma foto com os olhos abertos, olhando para a câmera.',
     imagem: 'Não conseguimos abrir esta imagem. Escolha uma foto em JPG ou PNG.',
-    motor: 'Não deu para carregar a simulação neste navegador. Atualize a página ou tente em outro navegador. Você ainda pode ver as fotos de antes e depois logo abaixo.',
+    motor: 'Não deu para carregar a simulação neste navegador. Atualize a página ou tente em outro navegador.' + (pagina === 'janela' ? ' Você ainda pode ver as fotos de antes e depois logo abaixo.' : ''),
+    /* Navegador de dentro do Instagram/Facebook: costuma não liberar a câmera para sites */
+    dentroDoApp: 'O navegador do Instagram não deixa abrir a câmera aqui. Toque em ⋯ (ou ⋮) no canto da tela e escolha “Abrir no navegador”, ou escolha uma foto da galeria.',
   };
+  const dentroDoApp = /Instagram|FBAN|FBAV|FB_IAB/i.test(navigator.userAgent || '');
   const erro = (tipo, podeCamera = true) => {
     pararCamera();
+    if (dentroDoApp && (tipo === 'negada' || tipo === 'semCamera' || tipo === 'ocupada')) tipo = 'dentroDoApp';
+    medir('erro', { motivo: tipo });
     msgErro.textContent = ERROS[tipo] || ERROS.motor;
-    btnCamera2.hidden = !podeCamera || tipo === 'negada' || tipo === 'semCamera';
+    btnCamera2.hidden = !podeCamera || tipo === 'negada' || tipo === 'semCamera' || tipo === 'dentroDoApp';
     mostrar('erro');
     rolarAte(sim);
   };
+
+  /* Medição de uso: um evento do Google (gtag) com o que a cliente fez, o volume e onde.
+     Não vai nada da foto. Não é a conversão do Google Ads (essa continua só no clique do WhatsApp). */
+  function medir(acao, extra) {
+    if (typeof window.gtag !== 'function') return;
+    try { window.gtag('event', 'simulacao_cilios', Object.assign({ acao, pagina, volume: volumeAtual() || '-' }, extra)); } catch (_) {}
+  }
 
   /* ---------- Motor de detecção (carregado só quando a cliente pede) ---------- */
   function prepararMotor() {
@@ -155,7 +181,7 @@
   const rotuloVivo = $('[data-sim-vol-vivo]');
   const DICA = {
     posicionar: 'Olhe para a câmera, com o rosto inteiro no oval e os olhos abertos.',
-    vivo: 'Prévia ao vivo: toque nos volumes acima para trocar. Tire a foto para ver com mais detalhe.',
+    vivo: 'Prévia ao vivo: toque nos volumes ' + ONDE + ' para trocar. Tire a foto para ver com mais detalhe.',
     lento: 'A prévia ao vivo ficou lenta neste aparelho. Tire a foto para ver a simulação.',
   };
   /* Pontos usados (olhos, testa e queixo), suavizados entre quadros para os cílios não tremerem */
@@ -182,7 +208,7 @@
     try { det = await prepararMotor(); motorPronto = true; await modo(det, 'VIDEO'); } catch (_) { return; }
     if (minha !== geracao || !fluxo) return;
     garantirVolume();
-    let ultimoT = -1, ultimoMs = 0, media = 0, quadros = 0, densidade = 1, antes = null;
+    let ultimoT = -1, ultimoMs = 0, media = 0, quadros = 0, densidade = 1, antes = null, viuRosto = false;
     const S = Math.min(2, window.devicePixelRatio || 1);
     const quadro = () => {
       if (minha !== geracao || !fluxo) return;
@@ -228,13 +254,14 @@
         }
         attrSe(sim, 'data-sim-rosto', true);
         textoSe(dica, DICA.vivo);
+        if (!viuRosto) { viuRosto = true; medir('ao_vivo'); }
       } else {
         antes = null;
         attrSe(sim, 'data-sim-rosto', false);
         textoSe(dica, DICA.posicionar);
       }
       const nome = vol ? (janela.querySelector('input[name="cil-vol"]:checked').dataset.rotulo || vol) : '';
-      textoSe(rotuloVivo, nome ? 'Volume ' + nome + ' · ao vivo' : 'Escolha um volume acima');
+      textoSe(rotuloVivo, nome ? 'Volume ' + nome + ' · ao vivo' : 'Escolha um volume ' + ONDE);
       /* Tempo de cada quadro: se passar do aceitável, alivia o desenho ou desliga a prévia */
       const dt = performance.now() - t0;
       quadros++;
@@ -259,6 +286,7 @@
     }
     const minha = ++geracao;
     prepararMotor();
+    medir('inicio', { fonte: 'camera' });
     try {
       const s = await md.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
       if (minha !== geracao) { s.getTracks().forEach((t) => t.stop()); return; }
@@ -352,6 +380,7 @@
     if (minha !== geracao) return;
     mostrar('resultado');
     rolarAte(sim);
+    medir('resultado');
   }
 
   /* Dados de cada olho a partir dos pontos do rosto (x e y em pixels; z, a profundidade,
@@ -750,7 +779,7 @@
     const fora = !vol && ultimoVol && janela.querySelector('input[name="cil-vol"][value="' + ultimoVol + '"]:disabled');
     const tipo = janela.querySelector('input[name="cil-tipo"]:checked');
     rotuloVol.textContent = !vol
-      ? (fora && tipo ? ultimoVol + ' não é feito no ' + (tipo.dataset.rotulo || tipo.value) + ': escolha outro volume' : 'Escolha um volume acima')
+      ? (fora && tipo ? ultimoVol + ' não é feito no ' + (tipo.dataset.rotulo || tipo.value) + ': escolha outro volume' : 'Escolha um volume ' + ONDE)
       : semCilios ? 'Sem a extensão' : 'Volume ' + nome;
     tela.setAttribute('aria-label', !vol ? 'Sua foto. Escolha um volume para ver a simulação.' : semCilios ? 'Sua foto, sem a simulação' : 'Simulação do volume ' + nome + ' nos seus olhos');
     btnComparar.setAttribute('aria-pressed', String(semCilios));
@@ -759,19 +788,22 @@
     btnEnquadrar.textContent = aproximado ? 'Ver o rosto todo' : 'Aproximar dos olhos';
   }
 
-  /* Recorte: os dois olhos de perto, ou o rosto todo */
+  /* Recorte: os dois olhos de perto, ou o rosto todo. Com data-sim-proporcao (largura/altura,
+     como no espelho), o recorte tem sempre esse formato */
+  const prop = Number(sim.dataset.simProporcao) || 0;
   function enquadramento() {
     const W = foto.width, H = foto.height;
     let x, y, w, h;
     if (aproximado) {
       const a = olhos[0].sup[olhos[0].sup.length - 1], b = olhos[1].sup[olhos[1].sup.length - 1];
       const d = dist(a, b);
-      w = d * 1.75; h = w * 0.6;
+      w = d * 1.75; h = prop ? w / prop : w * 0.6;
       x = (a.x + b.x) / 2 - w / 2;
-      y = (a.y + b.y) / 2 - h * 0.58;
+      y = (a.y + b.y) / 2 - h * (prop ? 0.42 : 0.58);
     } else {
       const fw = rosto.x1 - rosto.x0, fh = rosto.y1 - rosto.y0;
       w = fw * 1.5; h = Math.max(fh * 1.35, w * 0.9);
+      if (prop) { if (w / h > prop) h = w / prop; else w = h * prop; }
       x = (rosto.x0 + rosto.x1) / 2 - w / 2;
       y = (rosto.y0 + rosto.y1) / 2 - h / 2;
     }
@@ -795,7 +827,7 @@
 
   /* ---------- Eventos ---------- */
   sim.querySelectorAll('[data-sim-camera], [data-sim-camera2]').forEach((b) => b.addEventListener('click', abrirCamera));
-  sim.querySelectorAll('[data-sim-foto]').forEach((b) => b.addEventListener('click', () => { prepararMotor(); arquivo.click(); }));
+  sim.querySelectorAll('[data-sim-foto]').forEach((b) => b.addEventListener('click', () => { prepararMotor(); medir('inicio', { fonte: 'foto' }); arquivo.click(); }));
   sim.querySelector('[data-sim-capturar]').addEventListener('click', capturar);
   sim.querySelector('[data-sim-cancelar]').addEventListener('click', limpar);
   sim.querySelector('[data-sim-outra]').addEventListener('click', limpar);
@@ -820,7 +852,7 @@
   function sincronizarManut() {
     const manut = emManutencao();
     sim.toggleAttribute('data-manut', manut);
-    avisoManut.hidden = !manut;
+    if (avisoManut) avisoManut.hidden = !manut;
     if (manut && fluxo) { geracao++; pararCamera(); mostrar('inicio'); }
     if (manut) janela.removeAttribute('data-sim-ativo');
     else janela.toggleAttribute('data-sim-ativo', !!foto && !sim.querySelector('[data-sim-etapa="resultado"]').hidden);

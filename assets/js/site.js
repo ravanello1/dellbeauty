@@ -1,5 +1,7 @@
 (() => {
   'use strict';
+  /* /#prove (link da bio do Instagram) leva ao espelho */
+  if (/^#prove$/i.test(location.hash) && !location.pathname.startsWith('/prove')) { location.replace('/prove' + location.search); return; }
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const calmo = window.matchMedia('(prefers-reduced-motion: reduce)');

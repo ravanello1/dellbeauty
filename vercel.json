@@ -1,5 +1,8 @@
 {
   "cleanUrls": true,
+  "rewrites": [
+    { "source": "/prove/:volume(brasileiro|egipcio|fox|glamour)", "destination": "/prove" }
+  ],
   "headers": [
     {
       "source": "/(.*)",
