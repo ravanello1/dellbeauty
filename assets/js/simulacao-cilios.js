@@ -9,25 +9,50 @@
   const sim = janela && janela.querySelector('[data-sim]');
   if (!sim) return;
 
-  /* ===================== Camadas de cílios de cada volume =====================
-     PARA TROCAR POR IMAGENS MELHORES: substitua os arquivos em /assets/img/cilios/
-     (PNG com fundo transparente ou SVG), ajuste os números da camada e troque o ?v= do
-     endereço (os arquivos ficam 30 dias em cache no celular da cliente).
-     Convenção de cada imagem:
-       - desenhada para UM olho, com o canto interno à esquerda e o externo à direita;
-       - fios subindo, e a raiz deles numa linha reta horizontal na altura `raiz` (px);
-       - `inicio` e `fim`: posição x (px) do canto interno e do canto externo nessa linha.
-         O que ficar fora desse trecho (fios que abrem para fora) continua na direção da pálpebra;
-       - `escala`: 1 mantém o tamanho; acima de 1 alonga os fios, abaixo encurta.
-     O código curva a imagem ao longo da pálpebra de cada olho e espelha para o outro olho.
+  /* ===================== Como cada volume é desenhado =====================
+     Os cílios são desenhados fio a fio, em 3D, sobre a pálpebra de cada olho: cada fio sai da
+     linha dos cílios apontando para a frente, curva para cima (curvatura C/CC/D) e é projetado
+     na foto. Visto de frente, o começo dos fios fica encurtado e forma a faixa escura e densa
+     junto da raiz, como numa extensão de verdade; nos cantos, onde a pálpebra vira para o lado,
+     os fios abrem naturalmente para fora.
+     Medidas em milímetros, como no mapping da extensão (o olho é tratado como 30 mm de largura):
+       - comp: comprimento dos fios ao longo da pálpebra, em pontos [posição, mm];
+               posição 0 = canto interno, 1 = canto externo;
+       - fios: quantos fios por leque (Brasileiro = Y, 2 fios; Egípcio = W, 4 a 5 fios…);
+       - leques: quantos leques (tufos) na pálpebra de cima;
+       - abertura: quanto, em graus, os fios de um leque se abrem;
+       - curva: [ângulo inicial acima da horizontal, quanto curva até a ponta] em graus;
+       - fora: quantos graus os fios do terço externo puxam para fora (efeito fox);
+       - pontas: 0 a 1, quanto os fios se juntam em pontas (efeito "molhado", fox/sirena);
+       - espessura: espessura do fio em mm (0,05 a 0,07 nos volumes).
+     PARA TROCAR POR IMAGENS PRONTAS: acrescente `imagem` ao volume, por exemplo
+       imagem: { src: '/assets/img/cilios/glamour.png?v=1', raiz: 330, inicio: 40, fim: 640 }
+     A imagem (PNG transparente ou SVG) deve ser de UM olho, canto interno à esquerda, fios
+     subindo e a raiz deles numa linha reta na altura `raiz` (px), indo de x = `inicio`
+     (canto interno) até x = `fim` (canto externo). O código curva a imagem ao longo da
+     pálpebra e espelha para o outro olho. Troque o ?v= sempre que trocar o arquivo (as
+     imagens ficam 30 dias em cache no celular da cliente).
      As chaves são o `value` dos chips de volume no index.html. */
-  const CAMADAS = {
-    'Brasileiro':       { src: '/assets/img/cilios/brasileiro.svg?v=4', raiz: 330, inicio: 40, fim: 640, escala: 1 },
-    'Egípcio 4D ou 5D': { src: '/assets/img/cilios/egipcio.svg?v=4',    raiz: 330, inicio: 40, fim: 640, escala: 1 },
-    'Fox/Sirena':       { src: '/assets/img/cilios/fox.svg?v=4',        raiz: 330, inicio: 40, fim: 640, escala: 1 },
-    'Glamour':          { src: '/assets/img/cilios/glamour.svg?v=4',    raiz: 330, inicio: 40, fim: 640, escala: 1 },
+  const VOLUMES = {
+    'Brasileiro': {
+      comp: [[0, 5.5], [0.15, 7.5], [0.45, 10], [0.8, 11], [1, 10.5]],
+      fios: [2, 2], leques: 78, abertura: 16, curva: [22, 72], fora: 14, pontas: 0.15, espessura: 0.07,
+    },
+    'Egípcio 4D ou 5D': {
+      comp: [[0, 5.5], [0.15, 8], [0.45, 11], [0.8, 12], [1, 11.5]],
+      fios: [4, 5], leques: 92, abertura: 26, curva: [18, 84], fora: 18, pontas: 0.2, espessura: 0.06,
+    },
+    'Fox/Sirena': {
+      comp: [[0, 5.5], [0.2, 7.5], [0.5, 10], [0.72, 12.5], [0.92, 14], [1, 13.5]],
+      fios: [3, 5], leques: 96, abertura: 22, curva: [18, 74], fora: 46, pontas: 0.6, espessura: 0.06,
+    },
+    'Glamour': {
+      comp: [[0, 6], [0.15, 9.5], [0.45, 12], [0.8, 13], [1, 12.5]],
+      fios: [4, 6], leques: 100, abertura: 28, curva: [16, 96], fora: 22, pontas: 0.35, espessura: 0.05,
+    },
   };
   const VOLUME_PADRAO = 'Brasileiro'; /* a Iara indica o Brasileiro para a primeira vez */
+  const COR_FIO = '9,7,7';          /* cor dos fios (r,g,b): preto levemente quente */
 
   /* Biblioteca e modelo, servidos pelo próprio site (nada vai para outro servidor) */
   const MP = '/assets/vendor/mediapipe-1.4.0';
@@ -40,6 +65,7 @@
 
   const MAX_LADO = 2000; /* maior lado da foto trabalhada, em px */
   const RETO = 0.6;      /* quanto os fios sobem retos em vez de seguir a curva da pálpebra (0 a 1) */
+  const OLHO_MM = 30;    /* largura média do olho, para converter milímetros em pixels */
 
   const $ = (s) => sim.querySelector(s);
   const etapas = Array.from(sim.querySelectorAll('[data-sim-etapa]'));
@@ -79,7 +105,7 @@
     negada: 'Não foi possível abrir a câmera porque o acesso foi negado. Você pode liberar a câmera nas configurações do navegador ou escolher uma foto da galeria.',
     semCamera: 'Não encontramos uma câmera disponível neste aparelho. Escolha uma foto da galeria.',
     ocupada: 'A câmera está sendo usada por outro aplicativo. Feche o outro aplicativo e tente de novo, ou escolha uma foto.',
-    semRosto: 'Não encontramos um rosto nesta foto. Use uma foto de frente, com o rosto inteiro aparecendo, os olhos abertos e boa luz.',
+    semRosto: 'Não encontramos um rosto nesta foto. Use uma foto de frente, com os dois olhos aparecendo, abertos e com boa luz.',
     pequeno: 'O rosto ficou pequeno demais na foto. Use uma foto mais de perto, com o rosto ocupando boa parte da imagem.',
     fechados: 'Parece que os olhos estão fechados nesta foto. Use uma foto com os olhos abertos, olhando para a câmera.',
     imagem: 'Não conseguimos abrir esta imagem. Escolha uma foto em JPG ou PNG.',
@@ -203,23 +229,25 @@
     if (minha !== geracao) return;
     msgEstado.textContent = 'Encontrando os seus olhos…';
     await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))); /* deixa a mensagem aparecer */
-    let res;
-    try { res = detector.detect(c); } catch (_) { if (minha === geracao) erro('motor'); return; }
+    let pts;
+    try { pts = detectar(detector, c); } catch (_) { if (minha === geracao) erro('motor'); return; }
     if (minha !== geracao) return;
-    const pts = res && res.faceLandmarks && res.faceLandmarks[0];
     if (!pts) return erro('semRosto');
-    const P = (i) => ({ x: pts[i].x * c.width, y: pts[i].y * c.height });
+    /* x e y em pixels da foto; z (profundidade, menor = mais perto da câmera) na mesma escala de x */
+    const P = (i) => pts[i];
+    /* "Para cima" do rosto, do queixo (152) para a testa (10), em 3D */
+    const cimaRosto = norm(sub(P(10), P(152)));
     const dados = OLHOS.map((o) => {
       const sup = o.sup.map(P), inf = o.inf.map(P);
       const largura = dist(sup[0], sup[sup.length - 1]);
       const abertura = dist(sup[4], inf[4]) / (largura || 1);
-      return { sup, inf, largura, abertura };
+      return { sup, inf, largura, abertura, largura3d: Math.hypot(largura, sup[0].z - sup[sup.length - 1].z), cimaRosto };
     });
     if (Math.min(dados[0].largura, dados[1].largura) < 14) return erro('pequeno');
     if (Math.max(dados[0].abertura, dados[1].abertura) < 0.1) return erro('fechados');
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     pts.forEach((p) => { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); });
-    rosto = { x0: x0 * c.width, y0: y0 * c.height, x1: x1 * c.width, y1: y1 * c.height };
+    rosto = { x0, y0, x1, y1 };
     /* Sem volume marcado: começa pelo Brasileiro, e o chip e a mensagem do WhatsApp acompanham */
     janela.setAttribute('data-sim-ativo', '');
     if (!volumeAtual()) {
@@ -234,42 +262,79 @@
     rolarAte(sim);
   }
 
-  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  /* Pontos do rosto em pixels da foto. Em fotos bem de perto (só os olhos), o detector não
+     reconhece o rosto; com uma margem em volta da foto, reconhece. */
+  function detectar(detector, c) {
+    for (const k of [1, 0.6, 0.42]) {
+      let alvo = c, ox = 0, oy = 0;
+      if (k < 1) {
+        alvo = document.createElement('canvas');
+        alvo.width = c.width; alvo.height = c.height;
+        const a = alvo.getContext('2d');
+        a.fillStyle = '#808080'; a.fillRect(0, 0, c.width, c.height);
+        ox = (c.width * (1 - k)) / 2; oy = (c.height * (1 - k)) / 2;
+        a.drawImage(c, ox, oy, c.width * k, c.height * k);
+      }
+      const res = detector.detect(alvo);
+      if (alvo !== c) { alvo.width = 0; alvo.height = 0; }
+      const pts = res && res.faceLandmarks && res.faceLandmarks[0];
+      if (pts) {
+        return pts.map((p) => ({
+          x: (p.x * c.width - ox) / k,
+          y: (p.y * c.height - oy) / k,
+          z: ((p.z || 0) * c.width) / k,
+        }));
+      }
+    }
+    return null;
+  }
 
-  /* Curva suave (Catmull-Rom) pelos pontos da pálpebra, com o comprimento acumulado */
+  const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
+  /* Vetores 3D */
+  const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y, z: (a.z || 0) - (b.z || 0) });
+  const soma = (a, b, k = 1) => ({ x: a.x + b.x * k, y: a.y + b.y * k, z: (a.z || 0) + (b.z || 0) * k });
+  const esc = (a, k) => ({ x: a.x * k, y: a.y * k, z: (a.z || 0) * k });
+  const pint = (a, b) => a.x * b.x + a.y * b.y + (a.z || 0) * (b.z || 0);
+  const vet = (a, b) => ({ x: a.y * b.z - a.z * b.y, y: a.z * b.x - a.x * b.z, z: a.x * b.y - a.y * b.x });
+  const norm = (a) => { const m = Math.hypot(a.x, a.y, a.z || 0) || 1; return { x: a.x / m, y: a.y / m, z: (a.z || 0) / m }; };
+
+  /* Curva suave (Catmull-Rom) pelos pontos da pálpebra, em 3D, com o comprimento acumulado */
   function curva(pontos) {
     const out = [];
     const n = pontos.length;
+    const cr = (a, b, c2, d, t, t2, t3) => 0.5 * (2 * b + (-a + c2) * t + (2 * a - 5 * b + 4 * c2 - d) * t2 + (-a + 3 * b - 3 * c2 + d) * t3);
     for (let i = 0; i < n - 1; i++) {
       const p0 = pontos[Math.max(0, i - 1)], p1 = pontos[i], p2 = pontos[i + 1], p3 = pontos[Math.min(n - 1, i + 2)];
       for (let k = 0; k < 8; k++) {
         const t = k / 8, t2 = t * t, t3 = t2 * t;
         out.push({
-          x: 0.5 * (2 * p1.x + (-p0.x + p2.x) * t + (2 * p0.x - 5 * p1.x + 4 * p2.x - p3.x) * t2 + (-p0.x + 3 * p1.x - 3 * p2.x + p3.x) * t3),
-          y: 0.5 * (2 * p1.y + (-p0.y + p2.y) * t + (2 * p0.y - 5 * p1.y + 4 * p2.y - p3.y) * t2 + (-p0.y + 3 * p1.y - 3 * p2.y + p3.y) * t3),
+          x: cr(p0.x, p1.x, p2.x, p3.x, t, t2, t3),
+          y: cr(p0.y, p1.y, p2.y, p3.y, t, t2, t3),
+          z: cr(p0.z || 0, p1.z || 0, p2.z || 0, p3.z || 0, t, t2, t3),
         });
       }
     }
-    out.push(pontos[n - 1]);
+    out.push({ x: pontos[n - 1].x, y: pontos[n - 1].y, z: pontos[n - 1].z || 0 });
     let s = 0;
-    out.forEach((p, i) => { if (i) s += dist(p, out[i - 1]); p.s = s; });
+    out.forEach((p, i) => { if (i) s += Math.hypot(p.x - out[i - 1].x, p.y - out[i - 1].y, p.z - out[i - 1].z); p.s = s; });
     return out;
   }
 
   /* Ponto da curva a uma distância d do canto interno; fora da curva, segue a direção da ponta */
   function pontoEm(c, d) {
     const L = c[c.length - 1].s;
-    if (d <= 0) { const [a, b] = [c[0], c[1]]; const k = d / (b.s || 1); return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }; }
-    if (d >= L) { const [a, b] = [c[c.length - 2], c[c.length - 1]]; const k = (d - L) / ((b.s - a.s) || 1); return { x: b.x + (b.x - a.x) * k, y: b.y + (b.y - a.y) * k }; }
+    const lin = (a, b, k) => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k });
+    if (d <= 0) return lin(c[0], c[1], d / (c[1].s || 1));
+    if (d >= L) { const a = c[c.length - 2], b = c[c.length - 1]; return lin(a, b, (d - a.s) / ((b.s - a.s) || 1)); }
     let i = 1;
     while (c[i].s < d) i++;
-    const a = c[i - 1], b = c[i], k = (d - a.s) / ((b.s - a.s) || 1);
-    return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k };
+    const a = c[i - 1], b = c[i];
+    return lin(a, b, (d - a.s) / ((b.s - a.s) || 1));
   }
 
   function carregarCamada(vol) {
     if (!camadas.has(vol)) {
-      const cfg = CAMADAS[vol];
+      const cfg = VOLUMES[vol].imagem;
       const img = new Image();
       img.decoding = 'async';
       img.src = cfg.src;
@@ -279,8 +344,8 @@
     return camadas.get(vol);
   }
 
-  /* Curva a camada de cílios ao longo da pálpebra de um olho, em fatias finas */
-  function desenharOlho(ctx, img, cfg, olho) {
+  /* Imagem pronta (opcional, veja VOLUMES): curva a imagem ao longo da pálpebra, em fatias finas */
+  function desenharImagem(ctx, img, cfg, olho) {
     const W = img.naturalWidth || img.width, H = img.naturalHeight || img.height;
     const c = curva(olho.sup);
     const L = c[c.length - 1].s;
@@ -329,9 +394,185 @@
     ctx.restore();
   }
 
+  /* Números "aleatórios" sempre iguais para o mesmo volume, para a simulação não mudar a cada troca */
+  const semente = (txt) => { let h = 2166136261; for (const ch of txt) h = Math.imul(h ^ ch.charCodeAt(0), 16777619); return h >>> 0; };
+  function sorteio(seed) {
+    let a = seed >>> 0;
+    return (min = 0, max = 1) => {
+      a = (a + 0x6D2B79F5) >>> 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return min + (((t ^ (t >>> 14)) >>> 0) / 4294967296) * (max - min);
+    };
+  }
+  const suave = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const perfil = (pts, u) => {
+    for (let i = 1; i < pts.length; i++) {
+      if (u <= pts[i][0]) { const [u0, v0] = pts[i - 1], [u1, v1] = pts[i]; return v0 + (v1 - v0) * ((u - u0) / ((u1 - u0) || 1)); }
+    }
+    return pts[pts.length - 1][1];
+  };
+  const RAD = Math.PI / 180;
+
+  /* Preenche uma faixa ao longo de uma linha, com a largura largura(t), t de 0 (início) a 1 (fim) */
+  function faixa(a, q, largura) {
+    const n = q.length, esq = [], dir = [];
+    for (let j = 0; j < n; j++) {
+      const pa = q[Math.max(0, j - 1)], pb = q[Math.min(n - 1, j + 1)];
+      let tx = pb.x - pa.x, ty = pb.y - pa.y;
+      const m = Math.hypot(tx, ty) || 1; tx /= m; ty /= m;
+      const w = largura(j / (n - 1)) / 2;
+      esq.push([q[j].x - ty * w, q[j].y + tx * w]);
+      dir.push([q[j].x + ty * w, q[j].y - tx * w]);
+    }
+    a.beginPath();
+    a.moveTo(esq[0][0], esq[0][1]);
+    for (let j = 1; j < n; j++) a.lineTo(esq[j][0], esq[j][1]);
+    for (let j = n - 1; j >= 0; j--) a.lineTo(dir[j][0], dir[j][1]);
+    a.closePath();
+    a.fill();
+  }
+
+  /* Desenha a extensão de um olho fio a fio (veja VOLUMES) */
+  function desenharFios(ctx, cfg, olho, seed) {
+    const rnd = sorteio(seed);
+    const c = curva(olho.sup);
+    const L = c[c.length - 1].s;
+    const mm = olho.largura3d / OLHO_MM;                    /* pixels por milímetro */
+    const eixo = norm(sub(olho.sup[olho.sup.length - 1], olho.sup[0])); /* canto interno → externo */
+    const cimaR = olho.cimaRosto;
+    const INICIO = 0.11;                                     /* a extensão começa um pouco depois do canto interno */
+    const PASSOS = 14;
+
+    /* Referencial de um ponto da pálpebra: ao longo dela (T), para cima (U) e para a frente (F) */
+    const referencial = (d) => {
+      const tl = norm(sub(pontoEm(c, d + L * 0.04), pontoEm(c, d - L * 0.04)));
+      const T = norm(soma(esc(tl, 1 - RETO), eixo, RETO));
+      /* "para cima" é o mesmo no olho todo (do rosto, perpendicular ao eixo do olho), para os fios
+         dos cantos não deitarem; a frente (F) segue a pálpebra, que nos cantos vira para o lado */
+      const U = norm(soma(cimaR, eixo, -pint(cimaR, eixo)));
+      let F = norm(vet(T, U));
+      F = norm(soma(F, U, -pint(F, U)));
+      if (F.z > 0) F = esc(F, -1);                           /* para fora do rosto, na direção da câmera */
+      /* No canto interno a pálpebra vira para dentro: sem limitar, os fios deitariam em direção ao nariz */
+      const ft = pint(F, T);
+      if (ft < -0.1) F = norm(soma(F, T, -0.1 - ft));
+      return { T, U, F };
+    };
+    /* Raiz dos fios: na borda da pálpebra, um fio de cabelo acima da linha que o modelo marca */
+    const raizEm = (d, U) => soma(pontoEm(c, d), U, 0.12 * mm);
+
+    const fios = [];
+    const nLeques = cfg.leques;
+    let tufo = 0, restoTufo = 0;
+    for (let i = 0; i < nLeques; i++) {
+      const u = INICIO + (1 - INICIO) * Math.min(1, (i + rnd(0.15, 0.85)) / nLeques);
+      const d = u * L;
+      const { T, U, F } = referencial(d);
+      const R = raizEm(d, U);
+      const comp = perfil(cfg.comp, u) * mm * rnd(0.9, 1.08);
+      const a0 = (cfg.curva[0] + 22 * (1 - suave(0, 0.22, u)) + rnd(-5, 5)) * RAD; /* canto interno sobe mais */
+      const giro = (cfg.curva[1] + rnd(-8, 8)) * RAD;
+      /* Terço externo puxa para fora; o canto interno, levemente para dentro */
+      const base = (cfg.fora * suave(0.45, 1, u) + rnd(-4, 4)) * RAD;
+      const n = Math.round(rnd(cfg.fios[0], cfg.fios[1] + 0.999) - 0.499);
+      if (restoTufo <= 0) { tufo++; restoTufo = Math.round(rnd(4, 8)); }
+      restoTufo--;
+      for (let k = 0; k < n; k++) {
+        const abre = n > 1 ? ((k + rnd(-0.35, 0.35)) / (n - 1) - 0.5) * cfg.abertura * RAD : rnd(-3, 3) * RAD;
+        const ext = comp * rnd(0.9, 1.06);
+        const a0f = a0 + rnd(-6, 6) * RAD, girof = giro * rnd(0.85, 1.15);
+        const torce = rnd(-18, 18) * RAD; /* fios não são retos: cada um entorta um pouco para um lado */
+        const ds = ext / PASSOS;
+        const pts = [{ x: R.x, y: R.y }];
+        let p = R;
+        for (let j = 0; j < PASSOS; j++) {
+          const f = (j + 0.5) / PASSOS;
+          const a = a0f + girof * Math.pow(f, 1.15);
+          /* o leque fica colado na base e abre depois do primeiro quarto do fio */
+          const psi = base + abre * Math.min(1, f / 0.3) + torce * f * f + rnd(-0.6, 0.6) * RAD;
+          const Up = soma(esc(U, Math.cos(psi)), T, Math.sin(psi));
+          const dir = soma(esc(F, Math.cos(a)), Up, Math.sin(a));
+          p = soma(p, dir, ds);
+          pts.push({ x: p.x, y: p.y });
+        }
+        fios.push({ pts, tufo, ext });
+      }
+    }
+
+    /* Pontas que se juntam (efeito molhado/fox): cada fio puxa a ponta para o centro do seu tufo */
+    if (cfg.pontas > 0) {
+      const centros = new Map();
+      fios.forEach((f) => {
+        let m = centros.get(f.tufo);
+        if (!m) { m = { n: 0, pts: f.pts.map(() => ({ x: 0, y: 0 })) }; centros.set(f.tufo, m); }
+        m.n++;
+        f.pts.forEach((q, j) => { m.pts[j].x += q.x; m.pts[j].y += q.y; });
+      });
+      fios.forEach((f) => {
+        const m = centros.get(f.tufo);
+        f.pts.forEach((q, j) => {
+          const k = cfg.pontas * Math.pow(j / PASSOS, 2.2);
+          q.x += (m.pts[j].x / m.n - q.x) * k;
+          q.y += (m.pts[j].y / m.n - q.y) * k;
+        });
+      });
+    }
+
+    /* Área desenhada, em uma tela auxiliar com mais resolução (fios finos e lisos) */
+    let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    fios.forEach((f) => f.pts.forEach((q) => { x0 = Math.min(x0, q.x); y0 = Math.min(y0, q.y); x1 = Math.max(x1, q.x); y1 = Math.max(y1, q.y); }));
+    const margem = 2 * mm + 4;
+    x0 = Math.floor(x0 - margem); y0 = Math.floor(y0 - margem); x1 = Math.ceil(x1 + margem); y1 = Math.ceil(y1 + margem);
+    const bw = x1 - x0, bh = y1 - y0;
+    if (bw <= 0 || bh <= 0) return;
+    const S = Math.max(1, Math.min(3, Math.sqrt(6e6 / (bw * bh))));
+    const aux = document.createElement('canvas');
+    aux.width = Math.round(bw * S); aux.height = Math.round(bh * S);
+    const a = aux.getContext('2d');
+    a.setTransform(S, 0, 0, S, -x0 * S, -y0 * S);
+
+    /* Linha dos cílios: a base dos leques forma uma faixa escura contínua junto da pálpebra */
+    a.lineCap = 'round'; a.lineJoin = 'round';
+    const linha = [];
+    for (let k = 0; k <= 40; k++) {
+      const u = INICIO * 0.6 + (1 - INICIO * 0.6) * (k / 40);
+      linha.push(raizEm(u * L, referencial(u * L).U));
+    }
+    /* mais fina nas pontas, sumindo antes do canto interno */
+    [[1.5, 0.25], [0.9, 0.6], [0.45, 0.9]].forEach(([w, al]) => {
+      a.fillStyle = 'rgba(' + COR_FIO + ',' + al + ')';
+      faixa(a, linha, (f) => w * mm * suave(0, 0.18, f) * (0.55 + 0.45 * suave(1, 0.85, f)));
+    });
+
+    /* Fios: cada um é um traço que afina da raiz até a ponta */
+    /* Em fotos de pouca resolução o fio teria menos de um pixel: fica com 0,6 px, mas mais
+       transparente, para a soma dos fios não virar um bloco preto */
+    const real = cfg.espessura * mm * 2.2;
+    const grossura = Math.max(real, 0.6);
+    a.fillStyle = 'rgba(' + COR_FIO + ',' + (0.95 * Math.max(0.4, Math.min(1, real / 0.6))).toFixed(3) + ')';
+    fios.forEach((f) => faixa(a, f.pts, (t) => grossura * Math.pow(1 - t, 0.75) * (1 + 0.9 * Math.max(0, 1 - t / 0.18)) + 0.06));
+
+    /* Sombra suave que os fios fazem na pele e no olho (desfoque barato: reduz e amplia) */
+    const red = document.createElement('canvas');
+    red.width = Math.max(1, Math.round(bw / (0.9 * mm + 1))); red.height = Math.max(1, Math.round(bh / (0.9 * mm + 1)));
+    const r = red.getContext('2d');
+    r.imageSmoothingQuality = 'high';
+    r.drawImage(aux, 0, 0, red.width, red.height);
+    ctx.save();
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.globalAlpha = 0.28;
+    ctx.drawImage(red, x0 - cimaR.x * 0.5 * mm, y0 - cimaR.y * 0.5 * mm, bw, bh);
+    ctx.globalAlpha = 1;
+    ctx.drawImage(aux, x0, y0, bw, bh);
+    ctx.restore();
+    aux.width = aux.height = red.width = red.height = 0;
+  }
+
   const volumeAtual = () => {
     const r = janela.querySelector('input[name="cil-vol"]:checked');
-    return r && CAMADAS[r.value] ? r.value : '';
+    return r && VOLUMES[r.value] ? r.value : '';
   };
 
   async function desenhar() {
@@ -339,15 +580,21 @@
     const minha = geracao;
     const vol = volumeAtual();
     if (vol && vol !== volDesenhado) {
-      let img;
-      try { img = await carregarCamada(vol); } catch (_) { img = null; }
-      if (minha !== geracao || !foto) return;
-      if (img && volumeAtual() === vol) {
+      const cfg = VOLUMES[vol];
+      let img = null;
+      if (cfg.imagem) {
+        try { img = await carregarCamada(vol); } catch (_) { img = null; }
+        if (minha !== geracao || !foto) return;
+      }
+      if (volumeAtual() === vol) {
         const c = comCilios && comCilios.width === foto.width ? comCilios : document.createElement('canvas');
         c.width = foto.width; c.height = foto.height;
         const ctx = c.getContext('2d');
         ctx.drawImage(foto, 0, 0);
-        olhos.forEach((o) => desenharOlho(ctx, img, CAMADAS[vol], o));
+        olhos.forEach((o, i) => {
+          if (img) desenharImagem(ctx, img, cfg.imagem, o);
+          else desenharFios(ctx, cfg, o, semente(vol) + i * 7919);
+        });
         comCilios = c; volDesenhado = vol;
       }
     }
