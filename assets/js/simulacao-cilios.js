@@ -22,10 +22,10 @@
      O código curva a imagem ao longo da pálpebra de cada olho e espelha para o outro olho.
      As chaves são o `value` dos chips de volume no index.html. */
   const CAMADAS = {
-    'Brasileiro':       { src: '/assets/img/cilios/brasileiro.svg?v=2', raiz: 290, inicio: 40, fim: 640, escala: 1 },
-    'Egípcio 4D ou 5D': { src: '/assets/img/cilios/egipcio.svg?v=2',    raiz: 290, inicio: 40, fim: 640, escala: 1 },
-    'Fox/Sirena':       { src: '/assets/img/cilios/fox.svg?v=2',        raiz: 290, inicio: 40, fim: 640, escala: 1 },
-    'Glamour':          { src: '/assets/img/cilios/glamour.svg?v=2',    raiz: 290, inicio: 40, fim: 640, escala: 1 },
+    'Brasileiro':       { src: '/assets/img/cilios/brasileiro.svg?v=4', raiz: 330, inicio: 40, fim: 640, escala: 1 },
+    'Egípcio 4D ou 5D': { src: '/assets/img/cilios/egipcio.svg?v=4',    raiz: 330, inicio: 40, fim: 640, escala: 1 },
+    'Fox/Sirena':       { src: '/assets/img/cilios/fox.svg?v=4',        raiz: 330, inicio: 40, fim: 640, escala: 1 },
+    'Glamour':          { src: '/assets/img/cilios/glamour.svg?v=4',    raiz: 330, inicio: 40, fim: 640, escala: 1 },
   };
   const VOLUME_PADRAO = 'Brasileiro'; /* a Iara indica o Brasileiro para a primeira vez */
 
@@ -300,8 +300,9 @@
     cc.imageSmoothingQuality = 'high';
     cc.drawImage(img, 0, 0, camada.width, camada.height);
     const raiz = cfg.raiz * s;
-    /* A raiz dos fios fica um pouco acima da borda da pálpebra que o modelo marca */
-    const subir = olho.largura * 0.012;
+    /* A raiz dos fios fica colada na linha d'água: um pouco abaixo da borda que o modelo marca,
+       para não sobrar uma faixa de pele entre os fios e o olho (positivo sobe, negativo desce) */
+    const subir = olho.largura * -0.012;
     const N = Math.max(24, Math.min(120, Math.round(L / 2)));
     const passo = W / N;
     ctx.save();
