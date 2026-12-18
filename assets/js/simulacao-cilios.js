@@ -11,7 +11,8 @@
 
   /* ===================== Camadas de cílios de cada volume =====================
      PARA TROCAR POR IMAGENS MELHORES: substitua os arquivos em /assets/img/cilios/
-     (PNG com fundo transparente ou SVG) e ajuste os números da camada.
+     (PNG com fundo transparente ou SVG), ajuste os números da camada e troque o ?v= do
+     endereço (os arquivos ficam 30 dias em cache no celular da cliente).
      Convenção de cada imagem:
        - desenhada para UM olho, com o canto interno à esquerda e o externo à direita;
        - fios subindo, e a raiz deles numa linha reta horizontal na altura `raiz` (px);
@@ -21,10 +22,10 @@
      O código curva a imagem ao longo da pálpebra de cada olho e espelha para o outro olho.
      As chaves são o `value` dos chips de volume no index.html. */
   const CAMADAS = {
-    'Brasileiro':       { src: '/assets/img/cilios/brasileiro.svg', raiz: 290, inicio: 40, fim: 640, escala: 1 },
-    'Egípcio 4D ou 5D': { src: '/assets/img/cilios/egipcio.svg',    raiz: 290, inicio: 40, fim: 640, escala: 1 },
-    'Fox/Sirena':       { src: '/assets/img/cilios/fox.svg',        raiz: 290, inicio: 40, fim: 640, escala: 1 },
-    'Glamour':          { src: '/assets/img/cilios/glamour.svg',    raiz: 290, inicio: 40, fim: 640, escala: 1 },
+    'Brasileiro':       { src: '/assets/img/cilios/brasileiro.svg?v=2', raiz: 290, inicio: 40, fim: 640, escala: 1 },
+    'Egípcio 4D ou 5D': { src: '/assets/img/cilios/egipcio.svg?v=2',    raiz: 290, inicio: 40, fim: 640, escala: 1 },
+    'Fox/Sirena':       { src: '/assets/img/cilios/fox.svg?v=2',        raiz: 290, inicio: 40, fim: 640, escala: 1 },
+    'Glamour':          { src: '/assets/img/cilios/glamour.svg?v=2',    raiz: 290, inicio: 40, fim: 640, escala: 1 },
   };
   const VOLUME_PADRAO = 'Brasileiro'; /* a Iara indica o Brasileiro para a primeira vez */
 
@@ -38,6 +39,7 @@
   ];
 
   const MAX_LADO = 2000; /* maior lado da foto trabalhada, em px */
+  const RETO = 0.6;      /* quanto os fios sobem retos em vez de seguir a curva da pálpebra (0 a 1) */
 
   const $ = (s) => sim.querySelector(s);
   const etapas = Array.from(sim.querySelectorAll('[data-sim-etapa]'));
@@ -286,6 +288,8 @@
     const mSup = olho.sup.reduce((a, p) => ({ x: a.x + p.x, y: a.y + p.y }), { x: 0, y: 0 });
     const mInf = olho.inf.reduce((a, p) => ({ x: a.x + p.x, y: a.y + p.y }), { x: 0, y: 0 });
     const cima = { x: mSup.x - mInf.x, y: mSup.y - mInf.y };
+    const cm = Math.hypot(cima.x, cima.y) || 1;
+    const cimaU = { x: cima.x / cm, y: cima.y / cm };
     const s = (L / (cfg.fim - cfg.inicio)) * (cfg.escala || 1);
     const sx = L / (cfg.fim - cfg.inicio);
     /* Rasteriza a camada já no tamanho final (fica nítida, também com SVG) */
@@ -310,8 +314,14 @@
       tx /= seg; ty /= seg;
       let nx = ty, ny = -tx;
       if (nx * cima.x + ny * cima.y < 0) { nx = -nx; ny = -ny; }
+      /* Os fios sobem na direção do olho como um todo, não só perpendiculares à pálpebra:
+         assim o canto externo, onde a pálpebra desce, não faz os fios tombarem para o lado.
+         RETO = 0 segue só a curva da pálpebra; RETO = 1 deixa todos os fios na mesma direção. */
+      let ux = nx * (1 - RETO) + cimaU.x * RETO, uy = ny * (1 - RETO) + cimaU.y * RETO;
+      const um = Math.hypot(ux, uy) || 1;
+      ux /= um; uy /= um;
       /* eixo x = ao longo da pálpebra; eixo y = para dentro do olho (a imagem tem os fios para cima) */
-      ctx.setTransform(tx, ty, -nx, -ny, p0.x + nx * subir, p0.y + ny * subir);
+      ctx.setTransform(tx, ty, -ux, -uy, p0.x + nx * subir, p0.y + ny * subir);
       const fx = a0 * sx, fw = passo * sx;
       ctx.drawImage(camada, fx, 0, Math.min(fw + 0.6, camada.width - fx), camada.height, 0, -raiz, seg + 0.6, camada.height);
     }
