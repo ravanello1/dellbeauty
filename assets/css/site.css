@@ -668,6 +668,9 @@ span.mapa__btn { white-space: nowrap; }
 /* Simulação da extensão nos olhos da cliente (assets/js/simulacao-cilios.js) */
 .sim { display: grid; padding: .9rem; border-radius: 18px; background: var(--branco); border: 1px solid var(--linha); scroll-margin-bottom: 96px; }
 .sim[hidden], .sim__etapa[hidden], .sim__btn[hidden] { display: none; }
+.sim[data-manut] > .sim__etapa, .janela__corpo .sim__manut[hidden] { display: none; }
+.janela__corpo .sim__manut { display: flex; gap: .5rem; align-items: flex-start; margin: 0; padding: .6rem .75rem; border-radius: 12px; background: #FCF6EC; font-size: .84rem; line-height: 1.45; color: var(--tinta); }
+.sim__manut .ico { flex: none; width: 1.1em; height: 1.1em; color: var(--ouro-escuro); margin-top: .1em; }
 .sim__etapa { display: grid; gap: .6rem; margin: 0; }
 .janela__corpo .sim__t { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; line-height: 1.2; color: var(--tinta); }
 .janela__corpo .sim__txt, .janela__corpo .sim__dica { font-size: .84rem; line-height: 1.45; }

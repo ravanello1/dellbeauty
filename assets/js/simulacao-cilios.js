@@ -36,7 +36,7 @@
   const VOLUMES = {
     'Brasileiro': {
       comp: [[0, 5.5], [0.15, 7.5], [0.45, 10], [0.8, 11], [1, 10.5]],
-      fios: [2, 2], leques: 78, abertura: 16, curva: [22, 72], fora: 14, pontas: 0.15, espessura: 0.07,
+      fios: [2, 2], leques: 104, abertura: 16, curva: [20, 74], fora: 14, pontas: 0.15, espessura: 0.07,
     },
     'Egípcio 4D ou 5D': {
       comp: [[0, 5.5], [0.15, 8], [0.45, 11], [0.8, 12], [1, 11.5]],
@@ -90,6 +90,7 @@
   let semCilios = false;
   let aproximado = true;
   let motorPronto = false;
+  let ultimoVol = '';        /* último volume escolhido, para voltar depois da manutenção */
   const camadas = new Map(); /* imagens das camadas já carregadas */
 
   const mostrar = (nome) => {
@@ -608,7 +609,12 @@
     ctx.imageSmoothingQuality = 'high';
     ctx.drawImage(fonte, r.x, r.y, r.w, r.h, 0, 0, tela.width, tela.height);
     const nome = vol ? (janela.querySelector('input[name="cil-vol"]:checked').dataset.rotulo || vol) : '';
-    rotuloVol.textContent = !vol ? 'Escolha um volume acima' : semCilios ? 'Sem a extensão' : 'Volume ' + nome;
+    /* Volume que saiu porque o tipo escolhido não tem (ex.: Fox/Sirena no Express) */
+    const fora = !vol && ultimoVol && janela.querySelector('input[name="cil-vol"][value="' + ultimoVol + '"]:disabled');
+    const tipo = janela.querySelector('input[name="cil-tipo"]:checked');
+    rotuloVol.textContent = !vol
+      ? (fora && tipo ? ultimoVol + ' não é feito no ' + (tipo.dataset.rotulo || tipo.value) + ': escolha outro volume' : 'Escolha um volume acima')
+      : semCilios ? 'Sem a extensão' : 'Volume ' + nome;
     tela.setAttribute('aria-label', !vol ? 'Sua foto. Escolha um volume para ver a simulação.' : semCilios ? 'Sua foto, sem a simulação' : 'Simulação do volume ' + nome + ' nos seus olhos');
     btnComparar.setAttribute('aria-pressed', String(semCilios));
     btnComparar.textContent = semCilios ? 'Ver com a extensão' : 'Ver sem a extensão';
@@ -667,13 +673,36 @@
   btnEnquadrar.addEventListener('click', () => { aproximado = !aproximado; desenhar(); });
 
   /* Troca de volume (ou de tipo) na janela: a simulação acompanha na hora */
+  /* Manutenção não tem prévia: a simulação dá lugar a um aviso, mas a foto continua guardada
+     (só na memória, até fechar a janela) e volta com o último volume quando a cliente troca o tipo */
+  const avisoManut = $('[data-sim-manut]');
+  const emManutencao = () => {
+    const t = janela.querySelector('input[name="cil-tipo"]:checked');
+    return !!t && t.value === 'manutencao';
+  };
+  function sincronizarManut() {
+    const manut = emManutencao();
+    sim.toggleAttribute('data-manut', manut);
+    avisoManut.hidden = !manut;
+    if (manut && fluxo) { geracao++; pararCamera(); mostrar('inicio'); }
+    if (manut) janela.removeAttribute('data-sim-ativo');
+    else janela.toggleAttribute('data-sim-ativo', !!foto && !sim.querySelector('[data-sim-etapa="resultado"]').hidden);
+    return manut;
+  }
+
   janela.addEventListener('change', (e) => {
     if (e.target === arquivo) return;
-    if (sim.hidden) { if (foto || fluxo) limpar(); return; } /* manutenção escondeu a simulação */
-    if (!foto) return;
+    if (e.target.name === 'cil-vol' && e.target.checked) ultimoVol = e.target.value;
+    if (sincronizarManut() || !foto) return;
+    /* Voltando da manutenção (ou de um tipo que não tinha o volume): retoma o último volume */
+    if (!volumeAtual() && ultimoVol) {
+      const v = janela.querySelector('input[name="cil-vol"][value="' + ultimoVol + '"]:not(:disabled)');
+      if (v) { v.checked = true; v.dispatchEvent(new Event('change', { bubbles: true })); return; }
+    }
     semCilios = false;
     desenhar().then(() => { if (e.target.name === 'cil-vol') rolarAte(tela); });
   });
+  sincronizarManut();
   janela.addEventListener('close', limpar);
   window.addEventListener('pagehide', pararCamera);
 })();
