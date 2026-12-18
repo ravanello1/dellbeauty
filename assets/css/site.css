@@ -643,3 +643,11 @@ span.mapa__btn { white-space: nowrap; }
   }
   .janela__corpo .janela__acao .btn { position: static; display: flex; width: 100%; margin-top: 0; }
 }
+
+/* Janela da extensão no computador: tipos em duas colunas para os volumes aparecerem acima da faixa do botão */
+@media (min-width: 701px) {
+  #d-cilios { max-width: min(980px, calc(100% - 28px)); }
+  #d-cilios .janela__caixa { grid-template-columns: .72fr 1.28fr; }
+  #d-cilios .tipos { grid-template-columns: 1fr 1fr; }
+  #d-cilios .janela__acao { padding-top: .9rem; padding-bottom: 1.1rem; }
+}
