@@ -654,7 +654,10 @@ span.mapa__btn { white-space: nowrap; }
 
 /* Janela da extensão no celular: foto menor e tipos em duas colunas, para os volumes aparecerem acima do botão fixo */
 @media (max-width: 700px) {
-  #d-cilios .janela__img { height: 120px; object-position: center 40%; }
+  #d-cilios .janela__caixa { max-height: 96dvh; }
+  #d-cilios .janela__img { height: 80px; object-position: center 40%; }
+  #d-cilios .chips--vol { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; }
+  #d-cilios .chips--vol .chip { justify-content: center; text-align: center; }
   #d-cilios .janela__corpo > .eyebrow { display: none; }
   #d-cilios .tipos { grid-template-columns: 1fr 1fr; gap: .45rem; }
   #d-cilios .tipos .tipo { padding: .55rem .7rem .6rem; }
