@@ -651,3 +651,13 @@ span.mapa__btn { white-space: nowrap; }
   #d-cilios .tipos { grid-template-columns: 1fr 1fr; }
   #d-cilios .janela__acao { padding-top: .9rem; padding-bottom: 1.1rem; }
 }
+
+/* Janela da extensão no celular: foto menor e tipos em duas colunas, para os volumes aparecerem acima do botão fixo */
+@media (max-width: 700px) {
+  #d-cilios .janela__img { height: 120px; object-position: center 40%; }
+  #d-cilios .janela__corpo > .eyebrow { display: none; }
+  #d-cilios .tipos { grid-template-columns: 1fr 1fr; gap: .45rem; }
+  #d-cilios .tipos .tipo { padding: .55rem .7rem .6rem; }
+  #d-cilios .tipos .tipo__nome { flex-direction: column; align-items: flex-start; gap: .1rem; font-size: 1.02rem; }
+  #d-cilios .tipos .tipo__info { font-size: .74rem; line-height: 1.35; }
+}
