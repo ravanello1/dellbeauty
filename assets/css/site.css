@@ -730,7 +730,8 @@ span.mapa__btn { white-space: nowrap; }
 
 /* Moldura com luzes: colunas de lâmpadas dos lados (::before e ::after) e uma fileira em cima */
 .sim.espelho {
-  --luz: radial-gradient(circle, #fffef7 0 2.6px, #ffe8b4 3.6px 5px, rgba(255, 206, 120, .5) 6px, rgba(255, 206, 120, 0) 10px);
+  /* lâmpada com o brilho já no desenho (sem filter: fica leve para a câmera ao vivo) */
+  --luz: radial-gradient(circle, #fffef7 0 2.6px, #ffe8b4 3.6px 5px, rgba(255, 200, 110, .6) 6px, rgba(255, 200, 110, .18) 8.5px, rgba(255, 200, 110, 0) 10px);
   position: relative; display: block; width: fit-content; max-width: 100%; margin: .2rem auto 0;
   padding: 26px; border-radius: 30px; border: 1px solid rgba(138, 103, 43, .3);
   background: linear-gradient(180deg, #FFFDF9, #F3E9DA);
@@ -739,7 +740,6 @@ span.mapa__btn { white-space: nowrap; }
 }
 .espelho::before, .espelho::after, .espelho__luzes {
   content: ""; position: absolute; pointer-events: none;
-  filter: drop-shadow(0 0 3px rgba(255, 196, 110, .75));
 }
 .espelho::before, .espelho::after { top: 24px; bottom: 24px; width: 20px; background: var(--luz) center top / 20px 46px no-repeat round; }
 .espelho::before { left: 4px; }
@@ -752,7 +752,7 @@ span.mapa__btn { white-space: nowrap; }
 
 /* O vidro: formato 4 por 5 (o mesmo do data-sim-proporcao="0.8" em prove.html) */
 .espelho__vidro {
-  position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 4 / 5;
+  position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 4 / 5; contain: paint;
   width: min(100vw - 78px, 44.8vh, 420px);
   background: linear-gradient(155deg, #F4F5F5 0%, #DFE3E5 44%, #ECEEEF 58%, #D3D8DB 100%);
   box-shadow: inset 0 0 0 1px rgba(138, 103, 43, .35), inset 0 3px 14px rgba(0, 0, 0, .08);
@@ -820,3 +820,4 @@ span.mapa__btn { white-space: nowrap; }
 .convite__txt span { font-size: .84rem; color: var(--suave); }
 .convite__txt .convite__selo { font-family: var(--sans); font-size: .62rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--ouro-escuro); padding: .15rem .5rem; border-radius: 999px; margin-right: .4rem; vertical-align: .15em; }
 .convite__seta { flex: none; font-size: 1.2rem; color: var(--ouro-escuro); }
+.sim__diag { position: absolute; left: .6rem; top: 3.4rem; z-index: 3; max-width: 70%; padding: .2rem .45rem; border-radius: 8px; background: rgba(0, 0, 0, .65); color: #fff; font: 500 .62rem/1.3 var(--sans); pointer-events: none; }

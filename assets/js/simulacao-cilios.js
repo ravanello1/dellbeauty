@@ -174,17 +174,25 @@
   /* ---------- Prévia ao vivo ----------
      Enquanto a câmera está aberta, cada quadro passa pelo detector (modo vídeo) e recebe os
      cílios do volume escolhido. Nada sai do aparelho: o quadro só é desenhado na tela.
-     Em aparelhos lentos, desenha menos leques; se ainda assim ficar lento demais, desliga a
-     prévia ao vivo e fica só a câmera (a foto continua com a simulação completa). */
+     Em aparelhos lentos, o rastreio nunca é desligado: primeiro desenha menos leques e, se
+     ainda assim o detector demorar, ele roda a cada 2 ou 3 quadros (o vídeo continua fluido e
+     os cílios ficam na última posição encontrada até a próxima detecção). */
   const vivo = $('[data-sim-vivo]');
   const dica = $('[data-sim-dica]');
   const rotuloVivo = $('[data-sim-vol-vivo]');
+  /* Diagnóstico para testar em aparelhos de verdade: abra a página com ?diag no endereço */
+  let diag = null;
+  if (/[?&]diag\b/.test(location.search) && vivo) {
+    diag = document.createElement('span');
+    diag.className = 'sim__diag';
+    vivo.parentNode.appendChild(diag);
+  }
   const DICA = {
     posicionar: 'Olhe para a câmera, com o rosto inteiro no oval e os olhos abertos.',
     vivo: 'Prévia ao vivo: toque nos volumes ' + ONDE + ' para trocar. Tire a foto para ver com mais detalhe.',
-    lento: 'A prévia ao vivo ficou lenta neste aparelho. Tire a foto para ver a simulação.',
   };
   /* Pontos usados (olhos, testa e queixo), suavizados entre quadros para os cílios não tremerem */
+  const ENTRADA = 640; /* maior lado da imagem que vai para o detector na prévia ao vivo */
   const PONTOS_VIVO = Array.from(new Set([10, 152].concat(...OLHOS.map((o) => o.sup.concat(o.inf)))));
   let laco = 0, telasVivo = {}, imagensVivo = new Map();
   /* Só mexe na página quando algo muda (não a cada quadro) */
@@ -209,6 +217,7 @@
     if (minha !== geracao || !fluxo) return;
     garantirVolume();
     let ultimoT = -1, ultimoMs = 0, media = 0, quadros = 0, densidade = 1, antes = null, viuRosto = false;
+    let mediaDet = 0, deteccoes = 0, pular = 1, semRosto = 0;
     const S = Math.min(2, window.devicePixelRatio || 1);
     const quadro = () => {
       if (minha !== geracao || !fluxo) return;
@@ -223,26 +232,49 @@
       const ctx = vivo.getContext('2d');
       ctx.setTransform(-1, 0, 0, 1, W, 0); /* espelhado, como a cliente se vê */
       ctx.drawImage(video, 0, 0, W, H);
-      let res;
-      try { res = det.detectForVideo(video, Math.max(t0, ultimoMs + 1)); } catch (_) { pararVivo(); return; }
-      ultimoMs = Math.max(t0, ultimoMs + 1);
+      /* Detecta neste quadro? (em aparelhos lentos, a cada 2 ou 3 quadros) */
+      quadros++;
+      if (quadros % pular === 0 || !antes) {
+        const tD = performance.now();
+        /* O detector recebe uma cópia menor do quadro (até 640 px): o rosto é achado igual e
+           copiar a imagem da câmera em tamanho cheio (1280 px no celular) pesa mais que detectar */
+        const ke = Math.min(1, ENTRADA / Math.max(w, h));
+        let fonte = video;
+        if (ke < 1) {
+          fonte = telaAux(telasVivo, 'entrada', Math.round(w * ke), Math.round(h * ke));
+          if (fonte.width !== Math.round(w * ke) || fonte.height !== Math.round(h * ke)) { fonte.width = Math.round(w * ke); fonte.height = Math.round(h * ke); }
+          fonte.getContext('2d').drawImage(video, 0, 0, fonte.width, fonte.height);
+        }
+        let res;
+        try { res = det.detectForVideo(fonte, Math.max(tD, ultimoMs + 1)); } catch (_) { pararVivo(); return; }
+        ultimoMs = Math.max(tD, ultimoMs + 1);
+        const dDet = performance.now() - tD;
+        deteccoes++;
+        mediaDet = deteccoes < 4 ? dDet : mediaDet * 0.85 + dDet * 0.15;
+        if (deteccoes > 8) pular = mediaDet > 130 ? 3 : mediaDet > 60 ? 2 : 1;
+        const marcas = res && res.faceLandmarks && res.faceLandmarks[0];
+        if (marcas) {
+          semRosto = 0;
+          /* Suavização: parado, o ponto anda pouco (tira o tremor); rápido, acompanha na hora */
+          const pts = [];
+          PONTOS_VIVO.forEach((i) => {
+            const p = { x: marcas[i].x * W, y: marcas[i].y * H, z: (marcas[i].z || 0) * W };
+            const q = antes && antes[i];
+            if (q) {
+              const a = Math.min(1, 0.22 + Math.hypot(p.x - q.x, p.y - q.y) / (W * 0.012));
+              p.x = q.x + (p.x - q.x) * a; p.y = q.y + (p.y - q.y) * a; p.z = q.z + (p.z - q.z) * a;
+            }
+            pts[i] = p;
+          });
+          antes = pts;
+        } else if (++semRosto > 1) {
+          antes = null; /* uma falha isolada não apaga os cílios; duas seguidas, sim */
+        }
+      }
       attrSe(sim, 'data-sim-vivo', true);
-      const marcas = res && res.faceLandmarks && res.faceLandmarks[0];
       const vol = volumeAtual();
-      if (marcas) {
-        /* Suavização: parado, o ponto anda pouco (tira o tremor); rápido, acompanha na hora */
-        const pts = [];
-        PONTOS_VIVO.forEach((i) => {
-          const p = { x: marcas[i].x * W, y: marcas[i].y * H, z: (marcas[i].z || 0) * W };
-          const q = antes && antes[i];
-          if (q) {
-            const a = Math.min(1, 0.22 + Math.hypot(p.x - q.x, p.y - q.y) / (W * 0.012));
-            p.x = q.x + (p.x - q.x) * a; p.y = q.y + (p.y - q.y) * a; p.z = q.z + (p.z - q.z) * a;
-          }
-          pts[i] = p;
-        });
-        antes = pts;
-        const dados = olhosDe(pts);
+      if (antes) {
+        const dados = olhosDe(antes);
         const cfg = vol && VOLUMES[vol];
         if (cfg && Math.min(dados[0].largura, dados[1].largura) >= 14) {
           const img = cfg.imagem && imagensVivo.get(vol);
@@ -256,21 +288,16 @@
         textoSe(dica, DICA.vivo);
         if (!viuRosto) { viuRosto = true; medir('ao_vivo'); }
       } else {
-        antes = null;
         attrSe(sim, 'data-sim-rosto', false);
         textoSe(dica, DICA.posicionar);
       }
       const nome = vol ? (janela.querySelector('input[name="cil-vol"]:checked').dataset.rotulo || vol) : '';
       textoSe(rotuloVivo, nome ? 'Volume ' + nome + ' · ao vivo' : 'Escolha um volume ' + ONDE);
-      /* Tempo de cada quadro: se passar do aceitável, alivia o desenho ou desliga a prévia */
+      /* Tempo de cada quadro: se passar do aceitável, desenha menos leques */
       const dt = performance.now() - t0;
-      quadros++;
       media = quadros < 5 ? dt : media * 0.9 + dt * 0.1;
-      if (quadros > 15 && media > 70 && densidade > 0.55) { densidade = 0.55; media = 50; }
-      else if (quadros > 30 && media > 160) {
-        pararVivo();
-        dica.textContent = DICA.lento;
-      }
+      if (quadros > 15 && media > 70 && densidade > 0.55) densidade = 0.55;
+      if (diag) textoSe(diag, Math.round(1000 / Math.max(1, media)) + ' q/s · detector ' + Math.round(mediaDet) + ' ms · a cada ' + pular + ' · ' + w + 'x' + h + ' · leques ' + densidade + (antes ? ' · rosto' : ' · sem rosto'));
     };
     laco = requestAnimationFrame(quadro);
   }
