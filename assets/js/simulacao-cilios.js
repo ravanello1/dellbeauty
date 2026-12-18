@@ -139,9 +139,113 @@
 
   /* ---------- Câmera ---------- */
   function pararCamera() {
+    pararVivo();
     if (fluxo) fluxo.getTracks().forEach((t) => t.stop());
     fluxo = null;
     if (video) { video.pause(); video.srcObject = null; }
+  }
+
+  /* ---------- Prévia ao vivo ----------
+     Enquanto a câmera está aberta, cada quadro passa pelo detector (modo vídeo) e recebe os
+     cílios do volume escolhido. Nada sai do aparelho: o quadro só é desenhado na tela.
+     Em aparelhos lentos, desenha menos leques; se ainda assim ficar lento demais, desliga a
+     prévia ao vivo e fica só a câmera (a foto continua com a simulação completa). */
+  const vivo = $('[data-sim-vivo]');
+  const dica = $('[data-sim-dica]');
+  const rotuloVivo = $('[data-sim-vol-vivo]');
+  const DICA = {
+    posicionar: 'Olhe para a câmera, com o rosto inteiro no oval e os olhos abertos.',
+    vivo: 'Prévia ao vivo: toque nos volumes acima para trocar. Tire a foto para ver com mais detalhe.',
+    lento: 'A prévia ao vivo ficou lenta neste aparelho. Tire a foto para ver a simulação.',
+  };
+  /* Pontos usados (olhos, testa e queixo), suavizados entre quadros para os cílios não tremerem */
+  const PONTOS_VIVO = Array.from(new Set([10, 152].concat(...OLHOS.map((o) => o.sup.concat(o.inf)))));
+  let laco = 0, telasVivo = {}, imagensVivo = new Map();
+  /* Só mexe na página quando algo muda (não a cada quadro) */
+  const textoSe = (el, t) => { if (el && el.textContent !== t) el.textContent = t; };
+  const attrSe = (el, nome, sim2) => { if (el.hasAttribute(nome) !== sim2) el.toggleAttribute(nome, sim2); };
+
+  function pararVivo() {
+    if (laco) cancelAnimationFrame(laco);
+    laco = 0;
+    sim.removeAttribute('data-sim-vivo');
+    sim.removeAttribute('data-sim-rosto');
+    if (vivo) { vivo.width = 0; vivo.height = 0; }
+    Object.values(telasVivo).forEach((t) => { t.width = 0; t.height = 0; });
+    telasVivo = {};
+    if (rotuloVivo) rotuloVivo.textContent = '';
+    if (dica) dica.textContent = DICA.posicionar;
+  }
+
+  async function iniciarVivo(minha) {
+    let det;
+    try { det = await prepararMotor(); motorPronto = true; await modo(det, 'VIDEO'); } catch (_) { return; }
+    if (minha !== geracao || !fluxo) return;
+    garantirVolume();
+    let ultimoT = -1, ultimoMs = 0, media = 0, quadros = 0, densidade = 1, antes = null;
+    const S = Math.min(2, window.devicePixelRatio || 1);
+    const quadro = () => {
+      if (minha !== geracao || !fluxo) return;
+      laco = requestAnimationFrame(quadro);
+      if (video.readyState < 2 || !video.videoWidth || video.currentTime === ultimoT) return;
+      ultimoT = video.currentTime;
+      const t0 = performance.now();
+      const w = video.videoWidth, h = video.videoHeight;
+      const k = Math.min(1, 960 / Math.max(w, h));
+      const W = Math.round(w * k), H = Math.round(h * k);
+      if (vivo.width !== W || vivo.height !== H) { vivo.width = W; vivo.height = H; }
+      const ctx = vivo.getContext('2d');
+      ctx.setTransform(-1, 0, 0, 1, W, 0); /* espelhado, como a cliente se vê */
+      ctx.drawImage(video, 0, 0, W, H);
+      let res;
+      try { res = det.detectForVideo(video, Math.max(t0, ultimoMs + 1)); } catch (_) { pararVivo(); return; }
+      ultimoMs = Math.max(t0, ultimoMs + 1);
+      attrSe(sim, 'data-sim-vivo', true);
+      const marcas = res && res.faceLandmarks && res.faceLandmarks[0];
+      const vol = volumeAtual();
+      if (marcas) {
+        /* Suavização: parado, o ponto anda pouco (tira o tremor); rápido, acompanha na hora */
+        const pts = [];
+        PONTOS_VIVO.forEach((i) => {
+          const p = { x: marcas[i].x * W, y: marcas[i].y * H, z: (marcas[i].z || 0) * W };
+          const q = antes && antes[i];
+          if (q) {
+            const a = Math.min(1, 0.22 + Math.hypot(p.x - q.x, p.y - q.y) / (W * 0.012));
+            p.x = q.x + (p.x - q.x) * a; p.y = q.y + (p.y - q.y) * a; p.z = q.z + (p.z - q.z) * a;
+          }
+          pts[i] = p;
+        });
+        antes = pts;
+        const dados = olhosDe(pts);
+        const cfg = vol && VOLUMES[vol];
+        if (cfg && Math.min(dados[0].largura, dados[1].largura) >= 14) {
+          const img = cfg.imagem && imagensVivo.get(vol);
+          if (cfg.imagem && !img) carregarCamada(vol).then((i) => imagensVivo.set(vol, i)).catch(() => {});
+          dados.forEach((o, i) => {
+            if (img) desenharImagem(ctx, img, cfg.imagem, o);
+            else if (!cfg.imagem) desenharFios(ctx, cfg, o, semente(vol) + i * 7919, { telas: telasVivo, densidade, S });
+          });
+        }
+        attrSe(sim, 'data-sim-rosto', true);
+        textoSe(dica, DICA.vivo);
+      } else {
+        antes = null;
+        attrSe(sim, 'data-sim-rosto', false);
+        textoSe(dica, DICA.posicionar);
+      }
+      const nome = vol ? (janela.querySelector('input[name="cil-vol"]:checked').dataset.rotulo || vol) : '';
+      textoSe(rotuloVivo, nome ? 'Volume ' + nome + ' · ao vivo' : 'Escolha um volume acima');
+      /* Tempo de cada quadro: se passar do aceitável, alivia o desenho ou desliga a prévia */
+      const dt = performance.now() - t0;
+      quadros++;
+      media = quadros < 5 ? dt : media * 0.9 + dt * 0.1;
+      if (quadros > 15 && media > 70 && densidade > 0.55) { densidade = 0.55; media = 50; }
+      else if (quadros > 30 && media > 160) {
+        pararVivo();
+        dica.textContent = DICA.lento;
+      }
+    };
+    laco = requestAnimationFrame(quadro);
   }
 
   async function abrirCamera() {
@@ -163,6 +267,7 @@
       mostrar('camera');
       await video.play().catch(() => {});
       rolarAte(sim);
+      iniciarVivo(minha);
     } catch (e) {
       if (minha !== geracao) return;
       const n = e && e.name;
@@ -231,36 +336,53 @@
     msgEstado.textContent = 'Encontrando os seus olhos…';
     await new Promise((r) => requestAnimationFrame(() => setTimeout(r, 0))); /* deixa a mensagem aparecer */
     let pts;
-    try { pts = detectar(detector, c); } catch (_) { if (minha === geracao) erro('motor'); return; }
+    try { await modo(detector, 'IMAGE'); pts = detectar(detector, c); } catch (_) { if (minha === geracao) erro('motor'); return; }
     if (minha !== geracao) return;
     if (!pts) return erro('semRosto');
-    /* x e y em pixels da foto; z (profundidade, menor = mais perto da câmera) na mesma escala de x */
-    const P = (i) => pts[i];
-    /* "Para cima" do rosto, do queixo (152) para a testa (10), em 3D */
-    const cimaRosto = norm(sub(P(10), P(152)));
-    const dados = OLHOS.map((o) => {
-      const sup = o.sup.map(P), inf = o.inf.map(P);
-      const largura = dist(sup[0], sup[sup.length - 1]);
-      const abertura = dist(sup[4], inf[4]) / (largura || 1);
-      return { sup, inf, largura, abertura, largura3d: Math.hypot(largura, sup[0].z - sup[sup.length - 1].z), cimaRosto };
-    });
+    const dados = olhosDe(pts);
     if (Math.min(dados[0].largura, dados[1].largura) < 14) return erro('pequeno');
     if (Math.max(dados[0].abertura, dados[1].abertura) < 0.1) return erro('fechados');
     let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
     pts.forEach((p) => { x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y); x1 = Math.max(x1, p.x); y1 = Math.max(y1, p.y); });
     rosto = { x0, y0, x1, y1 };
-    /* Sem volume marcado: começa pelo Brasileiro, e o chip e a mensagem do WhatsApp acompanham */
     janela.setAttribute('data-sim-ativo', '');
-    if (!volumeAtual()) {
-      const padrao = janela.querySelector('input[name="cil-vol"][value="' + VOLUME_PADRAO + '"]:not(:disabled)')
-        || janela.querySelector('input[name="cil-vol"]:not(:disabled)');
-      if (padrao) { padrao.checked = true; padrao.dispatchEvent(new Event('change', { bubbles: true })); }
-    }
+    garantirVolume();
     foto = c; olhos = dados; volDesenhado = ''; comCilios = null;
     await desenhar();
     if (minha !== geracao) return;
     mostrar('resultado');
     rolarAte(sim);
+  }
+
+  /* Dados de cada olho a partir dos pontos do rosto (x e y em pixels; z, a profundidade,
+     menor = mais perto da câmera, na mesma escala de x) */
+  function olhosDe(pts) {
+    const P = (i) => pts[i];
+    /* "Para cima" do rosto, do queixo (152) para a testa (10), em 3D */
+    const cimaRosto = norm(sub(P(10), P(152)));
+    return OLHOS.map((o) => {
+      const sup = o.sup.map(P), inf = o.inf.map(P);
+      const largura = dist(sup[0], sup[sup.length - 1]);
+      const abertura = dist(sup[4], inf[4]) / (largura || 1);
+      return { sup, inf, largura, abertura, largura3d: Math.hypot(largura, sup[0].z - sup[sup.length - 1].z), cimaRosto };
+    });
+  }
+
+  /* Sem volume marcado: começa pelo Brasileiro, e o chip e a mensagem do WhatsApp acompanham */
+  function garantirVolume() {
+    if (volumeAtual()) return;
+    const padrao = janela.querySelector('input[name="cil-vol"][value="' + VOLUME_PADRAO + '"]:not(:disabled)')
+      || janela.querySelector('input[name="cil-vol"]:not(:disabled)');
+    if (padrao) { padrao.checked = true; padrao.dispatchEvent(new Event('change', { bubbles: true })); }
+  }
+
+  /* O detector trabalha em modo foto (IMAGE) ou vídeo (VIDEO); as trocas entram numa fila */
+  let modoMotor = 'IMAGE', filaModo = Promise.resolve();
+  function modo(det, m) {
+    filaModo = filaModo.catch(() => {}).then(async () => {
+      if (modoMotor !== m) { await det.setOptions({ runningMode: m }); modoMotor = m; }
+    });
+    return filaModo;
   }
 
   /* Pontos do rosto em pixels da foto. Em fotos bem de perto (só os olhos), o detector não
@@ -434,8 +556,10 @@
     a.fill();
   }
 
-  /* Desenha a extensão de um olho fio a fio (veja VOLUMES) */
-  function desenharFios(ctx, cfg, olho, seed) {
+  /* Desenha a extensão de um olho fio a fio (veja VOLUMES).
+     `vivo` (opcional, na câmera ao vivo): { telas, densidade, S } — reaproveita as telas
+     auxiliares entre um quadro e outro e pode desenhar menos leques em aparelhos mais lentos. */
+  function desenharFios(ctx, cfg, olho, seed, vivo) {
     const rnd = sorteio(seed);
     const c = curva(olho.sup);
     const L = c[c.length - 1].s;
@@ -464,7 +588,7 @@
     const raizEm = (d, U) => soma(pontoEm(c, d), U, 0.12 * mm);
 
     const fios = [];
-    const nLeques = cfg.leques;
+    const nLeques = Math.max(12, Math.round(cfg.leques * (vivo ? vivo.densidade : 1)));
     let tufo = 0, restoTufo = 0;
     for (let i = 0; i < nLeques; i++) {
       const u = INICIO + (1 - INICIO) * Math.min(1, (i + rnd(0.15, 0.85)) / nLeques);
@@ -527,9 +651,10 @@
     x0 = Math.floor(x0 - margem); y0 = Math.floor(y0 - margem); x1 = Math.ceil(x1 + margem); y1 = Math.ceil(y1 + margem);
     const bw = x1 - x0, bh = y1 - y0;
     if (bw <= 0 || bh <= 0) return;
-    const S = Math.max(1, Math.min(3, Math.sqrt(6e6 / (bw * bh))));
-    const aux = document.createElement('canvas');
-    aux.width = Math.round(bw * S); aux.height = Math.round(bh * S);
+    const S = vivo ? vivo.S : Math.max(1, Math.min(3, Math.sqrt(6e6 / (bw * bh))));
+    const aw = Math.round(bw * S), ah = Math.round(bh * S);
+    const aux = vivo ? telaAux(vivo.telas, 'aux', aw, ah) : document.createElement('canvas');
+    if (!vivo) { aux.width = aw; aux.height = ah; }
     const a = aux.getContext('2d');
     a.setTransform(S, 0, 0, S, -x0 * S, -y0 * S);
 
@@ -555,20 +680,32 @@
     fios.forEach((f) => faixa(a, f.pts, (t) => grossura * Math.pow(1 - t, 0.75) * (1 + 0.9 * Math.max(0, 1 - t / 0.18)) + 0.06));
 
     /* Sombra suave que os fios fazem na pele e no olho (desfoque barato: reduz e amplia) */
-    const red = document.createElement('canvas');
-    red.width = Math.max(1, Math.round(bw / (0.9 * mm + 1))); red.height = Math.max(1, Math.round(bh / (0.9 * mm + 1)));
+    const rw = Math.max(1, Math.round(bw / (0.9 * mm + 1))), rh = Math.max(1, Math.round(bh / (0.9 * mm + 1)));
+    const red = vivo ? telaAux(vivo.telas, 'red', rw, rh) : document.createElement('canvas');
+    if (!vivo) { red.width = rw; red.height = rh; }
     const r = red.getContext('2d');
     r.imageSmoothingQuality = 'high';
-    r.drawImage(aux, 0, 0, red.width, red.height);
+    r.drawImage(aux, 0, 0, aw, ah, 0, 0, rw, rh);
     ctx.save();
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
     ctx.globalAlpha = 0.28;
-    ctx.drawImage(red, x0 - cimaR.x * 0.5 * mm, y0 - cimaR.y * 0.5 * mm, bw, bh);
+    ctx.drawImage(red, 0, 0, rw, rh, x0 - cimaR.x * 0.5 * mm, y0 - cimaR.y * 0.5 * mm, bw, bh);
     ctx.globalAlpha = 1;
-    ctx.drawImage(aux, x0, y0, bw, bh);
+    ctx.drawImage(aux, 0, 0, aw, ah, x0, y0, bw, bh);
     ctx.restore();
-    aux.width = aux.height = red.width = red.height = 0;
+    if (!vivo) aux.width = aux.height = red.width = red.height = 0;
+  }
+
+  /* Tela auxiliar reaproveitada entre quadros: só cresce, e é limpa na área que vai ser usada */
+  function telaAux(telas, nome, w, h) {
+    let t = telas[nome];
+    if (!t) t = telas[nome] = document.createElement('canvas');
+    if (t.width < w || t.height < h) { t.width = Math.max(t.width, w); t.height = Math.max(t.height, h); }
+    const c = t.getContext('2d');
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, w + 2, h + 2);
+    return t;
   }
 
   const volumeAtual = () => {
@@ -693,7 +830,8 @@
   janela.addEventListener('change', (e) => {
     if (e.target === arquivo) return;
     if (e.target.name === 'cil-vol' && e.target.checked) ultimoVol = e.target.value;
-    if (sincronizarManut() || !foto) return;
+    if (sincronizarManut()) return;
+    if (!foto) { if (fluxo && e.target.name === 'cil-vol') rolarAte(video.parentNode); return; }
     /* Voltando da manutenção (ou de um tipo que não tinha o volume): retoma o último volume */
     if (!volumeAtual() && ultimoVol) {
       const v = janela.querySelector('input[name="cil-vol"][value="' + ultimoVol + '"]:not(:disabled)');

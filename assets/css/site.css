@@ -692,6 +692,13 @@ span.mapa__btn { white-space: nowrap; }
 .sim__video video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
 .sim__guia { position: absolute; left: 50%; top: 47%; width: min(58%, 62vh); aspect-ratio: 3 / 4; transform: translate(-50%, -50%); border: 2px dashed rgba(255,255,255,.75); border-radius: 50%; pointer-events: none; }
 @media (min-width: 701px) { .sim__guia { width: 40%; } }
+/* Prévia ao vivo: o quadro da câmera com os cílios, desenhado por cima do vídeo (já espelhado) */
+.sim__video canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+.sim[data-sim-vivo] .sim__video canvas { display: block; }
+.sim__guia { transition: opacity .3s; }
+.sim[data-sim-rosto] .sim__guia { opacity: 0; }
+.sim__legenda--vivo { display: none; }
+.sim[data-sim-vivo] .sim__legenda--vivo { display: block; }
 .sim__carregando { justify-items: center; padding: 1.2rem 0; text-align: center; }
 .janela__corpo .sim__carregando p { font-size: .86rem; color: var(--tinta); }
 .sim__giro { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--nude); border-top-color: var(--ouro-escuro); animation: sim-gira .8s linear infinite; }
