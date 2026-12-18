@@ -27,12 +27,13 @@
   <link rel="preload" href="/assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/fonts/poppins-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="/assets/img/iara-800.webp" imagesrcset="/assets/img/iara-480.webp 480w, /assets/img/iara-800.webp 800w, /assets/img/iara-1000.webp 1000w" imagesizes="(max-width: 860px) 260px, 460px" fetchpriority="high">
-  <link rel="stylesheet" href="/assets/css/site.css?v=20261218e">
+  <link rel="stylesheet" href="/assets/css/site.css?v=20261218f">
 
   <!-- Google tag (gtag.js): medição do anúncio do Google Ads (clique de saída para o WhatsApp) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=AW-18009082379"></script>
   <script src="/assets/js/gtag-init.js"></script>
-  <script src="/assets/js/site.js?v=20261218e" defer></script>
+  <script src="/assets/js/site.js?v=20261218f" defer></script>
+  <script src="/assets/js/simulacao-cilios.js?v=20261218f" defer></script>
 
   <script type="application/ld+json">
   {
@@ -294,6 +295,46 @@
               <label class="chip"><input class="sr" type="radio" name="cil-vol" value="Glamour" data-parte=", volume Glamour" data-rotulo="Glamour">Glamour</label>
             </div>
           </fieldset>
+          <section class="sim" data-sim data-nao="manutencao" aria-labelledby="sim-t">
+            <div class="sim__etapa" data-sim-etapa="inicio">
+              <p class="sim__t" id="sim-t">Veja os volumes nos seus olhos</p>
+              <p class="sim__txt">Tire uma selfie ou escolha uma foto de frente, com os olhos abertos e boa luz, e toque nos volumes acima.</p>
+              <p class="sim__aviso"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg><span>Sua foto fica só neste aparelho: não é enviada a nenhum servidor, não é salva e some quando você fecha a janela.</span></p>
+              <div class="sim__botoes">
+                <button class="sim__btn sim__btn--cheio" type="button" data-sim-camera>Tirar selfie</button>
+                <button class="sim__btn" type="button" data-sim-foto>Escolher foto</button>
+              </div>
+              <input class="sr" type="file" accept="image/*" tabindex="-1" aria-hidden="true" data-sim-arquivo>
+            </div>
+            <div class="sim__etapa" data-sim-etapa="camera" hidden>
+              <div class="sim__video"><video data-sim-video playsinline muted autoplay></video><span class="sim__guia" aria-hidden="true"></span></div>
+              <p class="sim__dica">Olhe para a câmera, com o rosto inteiro no oval e os olhos abertos.</p>
+              <div class="sim__botoes">
+                <button class="sim__btn sim__btn--cheio" type="button" data-sim-capturar>Tirar foto</button>
+                <button class="sim__btn" type="button" data-sim-cancelar>Cancelar</button>
+              </div>
+            </div>
+            <div class="sim__etapa sim__carregando" data-sim-etapa="carregando" hidden>
+              <span class="sim__giro" aria-hidden="true"></span>
+              <p role="status" data-sim-estado>Preparando a simulação…</p>
+            </div>
+            <div class="sim__etapa" data-sim-etapa="erro" hidden>
+              <p class="sim__erro" role="alert" data-sim-msg></p>
+              <div class="sim__botoes">
+                <button class="sim__btn sim__btn--cheio" type="button" data-sim-foto>Escolher outra foto</button>
+                <button class="sim__btn" type="button" data-sim-camera2>Tentar a câmera</button>
+              </div>
+            </div>
+            <figure class="sim__etapa sim__resultado" data-sim-etapa="resultado" hidden>
+              <div class="sim__tela"><canvas role="img" aria-label="Simulação nos seus olhos" data-sim-tela width="0" height="0"></canvas><span class="sim__vol" data-sim-vol aria-hidden="true"></span></div>
+              <figcaption class="sim__legenda">Simulação aproximada. O resultado real depende dos seus cílios naturais</figcaption>
+              <div class="sim__ctrl">
+                <button class="sim__btn sim__btn--mini" type="button" aria-pressed="false" data-sim-comparar>Ver sem a extensão</button>
+                <button class="sim__btn sim__btn--mini" type="button" data-sim-enquadrar>Ver o rosto todo</button>
+                <button class="sim__btn sim__btn--mini" type="button" data-sim-outra>Outra foto</button>
+              </div>
+            </figure>
+          </section>
           <div class="amostra" data-vol="Fox/Sirena" data-modo="compara" data-titulo="Antes e depois · volume Fox" hidden>
             <button class="amostra__btn" type="button" aria-label="Ver em tela cheia e comparar o antes e depois do volume Fox"><span class="amostra__foto"><img src="/assets/img/ad-fox-antes-240.webp" srcset="/assets/img/ad-fox-antes-240.webp 240w, /assets/img/ad-fox-antes-480.webp 480w" sizes="88px" width="240" height="180" alt="Antes: olhos de uma cliente com os cílios naturais" loading="lazy" decoding="async" data-grande="/assets/img/ad-fox-antes-960.webp"><span class="amostra__rot">Antes</span></span><span class="amostra__foto"><img src="/assets/img/ad-fox-depois-240.webp" srcset="/assets/img/ad-fox-depois-240.webp 240w, /assets/img/ad-fox-depois-480.webp 480w" sizes="88px" width="240" height="180" alt="Depois: a mesma cliente com extensão de cílios no volume Fox, feita pela Iara" loading="lazy" decoding="async" data-grande="/assets/img/ad-fox-depois-960.webp"><span class="amostra__rot">Depois</span></span><span class="amostra__txt"><strong>Volume Fox</strong>Toque para comparar</span></button>
           </div>

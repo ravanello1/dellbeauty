@@ -166,7 +166,8 @@
       amostras.forEach((a) => {
         const antes = a.hidden;
         a.hidden = !vol || vol.value !== a.dataset.vol;
-        if (antes && !a.hidden) a.scrollIntoView({ block: 'nearest', behavior: calmo.matches ? 'auto' : 'smooth' });
+        /* com a simulação na tela, quem fica à vista é a simulação */
+        if (antes && !a.hidden && !d.hasAttribute('data-sim-ativo')) a.scrollIntoView({ block: 'nearest', behavior: calmo.matches ? 'auto' : 'smooth' });
       });
     };
     d.addEventListener('change', mostrar);

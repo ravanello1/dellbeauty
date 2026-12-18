@@ -664,3 +664,40 @@ span.mapa__btn { white-space: nowrap; }
   #d-cilios .tipos .tipo__nome { flex-direction: column; align-items: flex-start; gap: .1rem; font-size: 1.02rem; }
   #d-cilios .tipos .tipo__info { font-size: .74rem; line-height: 1.35; }
 }
+
+/* Simulação da extensão nos olhos da cliente (assets/js/simulacao-cilios.js) */
+.sim { display: grid; padding: .9rem; border-radius: 18px; background: var(--branco); border: 1px solid var(--linha); scroll-margin-bottom: 96px; }
+.sim[hidden], .sim__etapa[hidden], .sim__btn[hidden] { display: none; }
+.sim__etapa { display: grid; gap: .6rem; margin: 0; }
+.janela__corpo .sim__t { font-family: var(--serif); font-size: 1.2rem; font-weight: 600; line-height: 1.2; color: var(--tinta); }
+.janela__corpo .sim__txt, .janela__corpo .sim__dica { font-size: .84rem; line-height: 1.45; }
+.janela__corpo .sim__aviso { display: flex; gap: .5rem; align-items: flex-start; padding: .55rem .7rem; border-radius: 12px; background: #FCF6EC; font-size: .78rem; line-height: 1.4; color: var(--tinta); }
+.sim__aviso .ico { color: var(--ouro-escuro); margin-top: .05em; }
+.sim__botoes { display: flex; flex-wrap: wrap; gap: .5rem; }
+.sim__botoes > .sim__btn { flex: 1 1 8.5rem; }
+.sim__btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: .55rem .9rem; border-radius: 999px; border: 1px solid rgba(138, 103, 43, .45); background: var(--branco); color: var(--tinta); font-size: .86rem; font-weight: 500; line-height: 1.2; text-align: center; -webkit-tap-highlight-color: transparent; transition: background .2s ease, border-color .2s ease, transform .2s ease; }
+.sim__btn:active { transform: scale(.97); }
+.sim__btn:focus-visible { outline: 2px solid var(--ouro-escuro); outline-offset: 2px; }
+.sim__btn:disabled { opacity: .5; cursor: not-allowed; }
+@media (hover: hover) { .sim__btn:hover:not(:disabled) { border-color: var(--ouro-escuro); background: #FCF6EC; } }
+.sim__btn--cheio { background: var(--ouro-escuro); border-color: var(--ouro-escuro); color: #fff; }
+@media (hover: hover) { .sim__btn--cheio:hover:not(:disabled) { background: #74561f; border-color: #74561f; } }
+.sim__btn--mini { min-height: 40px; padding: .4rem .75rem; font-size: .78rem; }
+.sim__btn[aria-pressed="true"] { background: var(--blush); border-color: var(--rosa-forte); }
+.sim__video { position: relative; aspect-ratio: 3 / 4; max-height: 52dvh; width: 100%; margin-inline: auto; border-radius: 14px; overflow: hidden; background: var(--tinta); }
+@media (min-width: 701px) { .sim__video { aspect-ratio: 4 / 3; } }
+.sim__video video { width: 100%; height: 100%; object-fit: cover; transform: scaleX(-1); display: block; }
+.sim__guia { position: absolute; left: 50%; top: 47%; width: min(58%, 62vh); aspect-ratio: 3 / 4; transform: translate(-50%, -50%); border: 2px dashed rgba(255,255,255,.75); border-radius: 50%; pointer-events: none; }
+@media (min-width: 701px) { .sim__guia { width: 40%; } }
+.sim__carregando { justify-items: center; padding: 1.2rem 0; text-align: center; }
+.janela__corpo .sim__carregando p { font-size: .86rem; color: var(--tinta); }
+.sim__giro { width: 30px; height: 30px; border-radius: 50%; border: 3px solid var(--nude); border-top-color: var(--ouro-escuro); animation: sim-gira .8s linear infinite; }
+@keyframes sim-gira { to { transform: rotate(360deg); } }
+.janela__corpo .sim__erro { padding: .6rem .75rem; border-radius: 12px; background: var(--blush); color: #6E3F3B; font-size: .84rem; line-height: 1.45; }
+.sim__tela { position: relative; border-radius: 14px; overflow: hidden; background: var(--nude); }
+.sim__tela canvas { display: block; width: 100%; height: auto; }
+.sim__vol { position: absolute; left: .5rem; top: .5rem; padding: .15rem .6rem; border-radius: 999px; background: rgba(255,255,255,.92); font-size: .7rem; font-weight: 600; letter-spacing: .04em; color: var(--tinta); pointer-events: none; }
+.sim__vol:empty { display: none; }
+.sim__legenda { font-size: .76rem; line-height: 1.4; color: var(--suave); text-align: center; }
+.sim__ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem; }
+@media (prefers-reduced-motion: reduce) { .sim__giro { animation-duration: 2.4s; } }
