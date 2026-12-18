@@ -217,7 +217,7 @@
     if (minha !== geracao || !fluxo) return;
     garantirVolume();
     let ultimoT = -1, ultimoMs = 0, media = 0, quadros = 0, densidade = 1, antes = null, viuRosto = false;
-    let mediaDet = 0, deteccoes = 0, pular = 1, semRosto = 0;
+    let mediaDet = 0, deteccoes = 0, pular = 1, semRosto = 0, vel = null, quadroDet = 0;
     const S = Math.min(2, window.devicePixelRatio || 1);
     const quadro = () => {
       if (minha !== geracao || !fluxo) return;
@@ -251,7 +251,9 @@
         const dDet = performance.now() - tD;
         deteccoes++;
         mediaDet = deteccoes < 4 ? dDet : mediaDet * 0.85 + dDet * 0.15;
-        if (deteccoes > 8) pular = mediaDet > 130 ? 3 : mediaDet > 60 ? 2 : 1;
+        /* Só pula detecções quando o detector passa de ~90 ms (abaixo de ~11 por segundo);
+           até aí, vídeo e cílios andam juntos, quadro a quadro */
+        if (deteccoes > 8) pular = mediaDet > 150 ? 3 : mediaDet > 90 ? 2 : 1;
         const marcas = res && res.faceLandmarks && res.faceLandmarks[0];
         if (marcas) {
           semRosto = 0;
@@ -266,7 +268,14 @@
             }
             pts[i] = p;
           });
-          antes = pts;
+          /* Velocidade de cada ponto (por quadro), para prever onde os olhos estão nos quadros
+             em que o detector não roda: assim os cílios acompanham o rosto em todos os quadros */
+          const n = quadros - quadroDet;
+          if (antes && n > 0 && n <= 4) {
+            vel = [];
+            PONTOS_VIVO.forEach((i) => { vel[i] = { x: (pts[i].x - antes[i].x) / n, y: (pts[i].y - antes[i].y) / n, z: (pts[i].z - antes[i].z) / n }; });
+          } else vel = null;
+          antes = pts; quadroDet = quadros;
         } else if (++semRosto > 1) {
           antes = null; /* uma falha isolada não apaga os cílios; duas seguidas, sim */
         }
@@ -274,7 +283,15 @@
       attrSe(sim, 'data-sim-vivo', true);
       const vol = volumeAtual();
       if (antes) {
-        const dados = olhosDe(antes);
+        /* Quadro sem detecção: os olhos vão para a posição prevista (um pouco aquém, para não passar do ponto) */
+        let pontos = antes;
+        const desde = quadros - quadroDet;
+        if (vel && desde > 0) {
+          const f = Math.min(desde, pular) * 0.85;
+          pontos = [];
+          PONTOS_VIVO.forEach((i) => { const b = antes[i], v = vel[i]; pontos[i] = { x: b.x + v.x * f, y: b.y + v.y * f, z: b.z + v.z * f }; });
+        }
+        const dados = olhosDe(pontos);
         const cfg = vol && VOLUMES[vol];
         if (cfg && Math.min(dados[0].largura, dados[1].largura) >= 14) {
           const img = cfg.imagem && imagensVivo.get(vol);
